@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora de Prescrição — SGE / TCE-RJ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0d2548;
+    --azure:#008dc6;
+    --green-brand:#74bb41;
+    --ink:#0d2548;
+    --ink-soft:#274463;
+    --paper:#eef3f8;
+    --paper-2:#e2eaf2;
+    --line:#cdd9e4;
+    --brass:#008dc6;
+    --brass-bright:#15a3dd;
+    --green:#4f8c27;
+    --green-bg:#e9f3dd;
+    --red:#b3261e;
+    --red-bg:#f7e2df;
+    --amber:#9a6a00;
+    --amber-bg:#f7ecd2;
+    --muted:#5d6b7a;
+    --shadow:0 18px 44px -24px rgba(13,37,72,.45);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'IBM Plex Sans',sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1100px 560px at 100% -10%, rgba(0,141,198,.10), transparent 58%),
+      radial-gradient(900px 520px at -5% 8%, rgba(116,187,65,.10), transparent 55%),
+      var(--paper);
+    background-attachment:fixed;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.6;
+    background-image:linear-gradient(rgba(13,37,72,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(13,37,72,.035) 1px,transparent 1px);
+    background-size:26px 26px;
+  }
+  .wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:34px 26px 80px;}
+
+  /* ---------- Header ---------- */
+  header.masthead{
+    display:flex;align-items:center;gap:24px;
+    border-bottom:3px solid var(--navy);
+    padding-bottom:20px;margin-bottom:8px;position:relative;
+  }
+  header.masthead::after{content:"";position:absolute;left:0;bottom:-3px;width:160px;height:3px;background:linear-gradient(90deg,var(--navy) 0 33%,var(--azure) 33% 66%,var(--green-brand) 66% 100%);}
+  .seal{flex:0 0 auto;width:118px;height:auto;}
+  .masthead h1{
+    font-family:'Archivo',sans-serif;font-weight:800;font-size:1.8rem;letter-spacing:-.01em;
+    margin:0;line-height:1.08;color:var(--navy);
+  }
+  .masthead .sub{font-size:.78rem;color:var(--azure);margin-top:6px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;}
+  .masthead .ref{
+    margin-left:auto;text-align:right;font-size:.72rem;color:var(--muted);
+    max-width:230px;border-left:1px solid var(--line);padding-left:16px;line-height:1.55;
+  }
+  .masthead .ref b{color:var(--ink-soft);font-weight:700;}
+
+  .lead{font-family:'Spectral',serif;font-size:1.04rem;color:var(--ink-soft);max-width:760px;margin:20px 0 30px;}
+
+  /* ---------- Layout ---------- */
+  .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr);gap:30px;align-items:start;}
+  @media (max-width:920px){.grid{grid-template-columns:1fr;} .masthead{flex-wrap:wrap;} .masthead .ref{margin-left:0;border-left:0;padding-left:0;text-align:left;} .seal{width:96px;}}
+
+  .panel{
+    background:#ffffff;
+    border:1px solid var(--line);border-radius:3px;box-shadow:var(--shadow);
+    padding:26px 26px 28px;position:relative;
+  }
+  .panel::after{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,var(--navy) 0 38%,var(--azure) 38% 70%,var(--green-brand) 70% 100%);border-radius:3px 3px 0 0;}
+
+  .section-tag{
+    font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--azure);margin:0 0 4px;font-weight:600;
+  }
+  .section-tit{font-family:'Archivo',sans-serif;font-size:1.32rem;font-weight:700;margin:0 0 18px;color:var(--navy);letter-spacing:-.01em;}
+
+  fieldset{border:0;margin:0 0 4px;padding:0;}
+  .block{margin-bottom:22px;padding-bottom:22px;border-bottom:1px dashed var(--line);}
+  .block:last-of-type{border-bottom:0;margin-bottom:0;padding-bottom:0;}
+  .block-head{font-family:'Archivo',sans-serif;font-size:.86rem;letter-spacing:0;text-transform:none;font-weight:700;color:var(--navy);margin-bottom:12px;display:flex;align-items:center;gap:9px;}
+  .block-head .n{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:2px;background:var(--navy);color:#fff;font-size:.7rem;font-weight:800;font-family:'Archivo',sans-serif;}
+
+  label.fld{display:block;margin-bottom:13px;}
+  label.fld .lab{display:block;font-size:.78rem;font-weight:600;color:var(--ink-soft);margin-bottom:5px;}
+  label.fld .hint{font-weight:400;color:var(--muted);font-size:.72rem;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .row3{display:grid;grid-template-columns:1.2fr 1fr auto;gap:10px;align-items:end;}
+  @media (max-width:520px){.row2,.row3{grid-template-columns:1fr;}}
+
+  input[type=text],input[type=date],select,textarea{
+    width:100%;font-family:'IBM Plex Sans',sans-serif;font-size:.86rem;color:var(--ink);
+    background:#fff;border:1px solid var(--line);border-radius:2px;padding:9px 10px;outline:none;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  input:focus,select:focus,textarea:focus{border-color:var(--azure);box-shadow:0 0 0 3px rgba(0,141,198,.16);}
+  select{cursor:pointer;}
+  textarea{resize:vertical;min-height:54px;}
+
+  .seg{display:flex;gap:0;border:1px solid var(--line);border-radius:2px;overflow:hidden;background:#fff;}
+  .seg label{flex:1;}
+  .seg input{position:absolute;opacity:0;pointer-events:none;}
+  .seg span{display:block;text-align:center;padding:9px 6px;font-size:.78rem;font-weight:600;color:var(--ink-soft);cursor:pointer;transition:.15s;border-right:1px solid var(--line);}
+  .seg label:last-child span{border-right:0;}
+  .seg input:checked + span{background:var(--navy);color:#fff;}
+
+  .dyn-row{display:grid;grid-template-columns:140px 1fr 24px 34px;gap:9px;align-items:center;margin-bottom:9px;}
+  .dyn-row.susp{grid-template-columns:112px 112px 1fr 24px 34px;}
+  @media (max-width:520px){.dyn-row,.dyn-row.susp{grid-template-columns:1fr 1fr;} .dyn-row .help,.dyn-row.susp .help{justify-self:end;}}
+  .del-btn{border:1px solid var(--line);background:#fff;color:var(--red);border-radius:2px;height:36px;cursor:pointer;font-size:1.05rem;line-height:1;transition:.15s;}
+  .del-btn:hover{background:var(--red-bg);border-color:var(--red);}
+  .add-btn{margin-top:4px;background:transparent;border:1px dashed var(--azure);color:var(--azure);font-weight:600;font-size:.78rem;padding:8px 14px;border-radius:2px;cursor:pointer;transition:.15s;}
+  .add-btn:hover{background:rgba(0,141,198,.1);}
+  .empty-note{font-size:.74rem;color:var(--muted);font-style:italic;margin-bottom:8px;}
+
+  .actions{display:flex;gap:12px;margin-top:24px;}
+  .btn{flex:1;border:0;border-radius:2px;padding:13px;font-family:'Archivo',sans-serif;font-weight:700;font-size:.92rem;cursor:pointer;transition:.18s;letter-spacing:.01em;}
+  .btn-primary{background:var(--navy);color:#fff;box-shadow:0 8px 18px -10px rgba(13,37,72,.7);}
+  .btn-primary:hover{background:#13315f;}
+  .btn-ghost{flex:0 0 auto;background:transparent;color:var(--ink-soft);border:1px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--ink-soft);}
+
+  /* ---------- Results ---------- */
+  #resultArea .placeholder{text-align:center;color:var(--muted);padding:50px 16px;font-style:italic;font-family:'Spectral',serif;font-size:1.02rem;}
+  .verdict{border-radius:2px;padding:18px 20px;margin-bottom:20px;border:1px solid;border-left-width:5px;}
+  .verdict .vstatus{font-family:'Archivo',sans-serif;font-size:1.4rem;font-weight:800;display:flex;align-items:center;gap:10px;margin-bottom:4px;letter-spacing:-.01em;}
+  .verdict .vsub{font-size:.86rem;}
+  .verdict.ok{background:var(--green-bg);border-color:var(--green-brand);color:var(--green);}
+  .verdict.bad{background:var(--red-bg);border-color:var(--red);color:var(--red);}
+  .verdict.warn{background:var(--amber-bg);border-color:var(--amber);color:var(--amber);}
+  .verdict.urgent{background:var(--red-bg);border-color:var(--red);color:var(--red);}
+  .verdict.critical{background:#7f1513;border-color:#4f0c0a;color:#fff;animation:pulseCrit 1.5s ease-in-out infinite;}
+  .verdict.critical .vsub{color:#ffd9d6;}
+  .verdict.critical .vsub b{color:#fff;}
+  @keyframes pulseCrit{0%,100%{box-shadow:0 0 0 0 rgba(179,38,30,.55);}50%{box-shadow:0 0 0 10px rgba(179,38,30,0);}}
+  .dot{width:13px;height:13px;border-radius:2px;display:inline-block;}
+
+  .memo{font-size:.84rem;}
+  .memo h4{font-family:'Archivo',sans-serif;font-size:.8rem;letter-spacing:0;text-transform:none;font-weight:700;color:var(--navy);margin:22px 0 9px;border-bottom:2px solid var(--azure);padding-bottom:5px;}
+  .kv{display:flex;justify-content:space-between;gap:14px;padding:5px 0;border-bottom:1px dotted var(--line);}
+  .kv .k{color:var(--muted);}
+  .kv .v{font-weight:600;text-align:right;font-variant-numeric:tabular-nums;}
+  .timeline{list-style:none;margin:6px 0 0;padding:0;}
+  .timeline li{position:relative;padding:6px 0 6px 22px;font-size:.82rem;border-left:2px solid var(--line);margin-left:5px;}
+  .timeline li::before{content:"";position:absolute;left:-6px;top:11px;width:10px;height:10px;border-radius:2px;background:var(--azure);border:2px solid #fff;}
+  .timeline li b{font-variant-numeric:tabular-nums;}
+  .timeline li.term::before{background:var(--navy);}
+  .timeline li.end::before{background:var(--green-brand);}
+  .flag{font-size:.74rem;color:var(--amber);background:var(--amber-bg);border:1px solid var(--amber);border-radius:2px;padding:9px 11px;margin-top:12px;display:flex;gap:8px;}
+  .flag b{color:var(--amber);}
+
+  /* ---------- Certidão ---------- */
+  #certWrap{margin-top:22px;}
+  .cert-actions{display:flex;gap:10px;margin-bottom:14px;}
+  .cert-actions button{flex:1;background:transparent;border:1px solid var(--line);color:var(--ink-soft);border-radius:2px;padding:10px;font-weight:600;font-size:.82rem;cursor:pointer;transition:.15s;}
+  .cert-actions button:hover{border-color:var(--azure);color:var(--azure);}
+  #certidao{
+    background:#fff;border:1px solid var(--navy);border-radius:2px;padding:34px 32px;
+    font-family:'Spectral',serif;color:#15263f;position:relative;
+    box-shadow:var(--shadow);
+  }
+  #certidao::before{content:"";position:absolute;left:0;top:0;width:100%;height:5px;background:linear-gradient(90deg,var(--navy) 0 38%,var(--azure) 38% 70%,var(--green-brand) 70% 100%);}
+  #certidao .cert-seal{display:block;margin:6px auto 14px;width:130px;height:auto;}
+  #certidao .org{text-align:center;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);font-weight:600;line-height:1.6;font-family:'Archivo',sans-serif;}
+  #certidao h3{text-align:center;font-family:'Archivo',sans-serif;font-size:1.18rem;font-weight:800;letter-spacing:.01em;margin:16px 0 4px;color:var(--navy);}
+  #certidao .cert-num{text-align:center;font-size:.74rem;color:var(--muted);font-family:'IBM Plex Mono',monospace;margin-bottom:20px;}
+  #certidao p{font-size:.92rem;text-align:justify;margin:0 0 12px;line-height:1.65;}
+  #certidao .cert-list{margin:4px 0 14px;padding-left:4px;list-style:none;}
+  #certidao .cert-list li{font-size:.9rem;padding:4px 0 4px 20px;text-indent:-16px;line-height:1.55;}
+  #certidao .cert-list li b{font-variant-numeric:tabular-nums;}
+  #certidao .verdict-line{font-family:'Archivo',sans-serif;font-weight:700;font-size:1.0rem;text-align:center;padding:12px;border-top:2px solid var(--navy);border-bottom:2px solid var(--navy);margin:16px 0;letter-spacing:.01em;}
+  #certidao .verdict-line.bad{color:var(--red);border-color:var(--red);}
+  #certidao .verdict-line.ok{color:var(--green);border-color:var(--green-brand);}
+  #certidao .verdict-line.warn{color:var(--amber);border-color:var(--amber);}
+  #certidao .fund{font-size:.78rem;color:var(--muted);font-style:italic;margin-top:14px;line-height:1.55;}
+  #certidao .sign{text-align:center;margin-top:30px;font-size:.86rem;}
+  #certidao .sign .loc{margin-bottom:34px;}
+  #certidao .sign .rule{width:230px;border-top:1px solid var(--navy);margin:0 auto 4px;}
+  #certidao .sign .role{font-size:.74rem;color:var(--muted);}
+  #certidao .disc{font-size:.7rem;color:var(--muted);text-align:center;margin-top:22px;border-top:1px dashed var(--line);padding-top:12px;font-family:'IBM Plex Sans',sans-serif;font-style:italic;}
+
+  .footnote{margin-top:40px;font-size:.74rem;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;line-height:1.65;}
+  .footnote b{color:var(--ink-soft);}
+
+  /* ---------- Help tooltips ---------- */
+  .help{position:relative;display:inline-flex;align-self:center;vertical-align:middle;}
+  .help-btn{width:18px;height:18px;border-radius:50%;border:1px solid var(--azure);background:#fff;color:var(--azure);font-family:'Archivo',sans-serif;font-weight:800;font-size:.7rem;line-height:1;cursor:help;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:.15s;flex:0 0 auto;}
+  .help-btn:hover,.help-btn:focus{background:var(--azure);color:#fff;outline:none;}
+  .help-pop{position:absolute;z-index:60;top:calc(100% + 9px);left:50%;transform:translateX(-50%) translateY(4px);width:min(280px,74vw);background:var(--navy);color:#e9f1f9;font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:.76rem;line-height:1.5;text-align:left;letter-spacing:0;text-transform:none;padding:11px 13px;border-radius:4px;box-shadow:0 12px 32px -8px rgba(13,37,72,.6);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s, transform .16s;}
+  .help-pop b{color:var(--green-brand);font-weight:700;}
+  .help-pop::before{content:"";position:absolute;bottom:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-bottom-color:var(--navy);}
+  .help:hover .help-pop,.help:focus-within .help-pop,.help.open .help-pop{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);pointer-events:auto;}
+  /* right-anchored (dynamic rows / near edge) */
+  .help.ar .help-pop{left:auto;right:-3px;transform:translateY(4px);}
+  .help.ar:hover .help-pop,.help.ar:focus-within .help-pop,.help.ar.open .help-pop{transform:translateY(0);}
+  .help.ar .help-pop::before{left:auto;right:7px;transform:none;}
+  @media print{.help{display:none !important;}}
+
+  /* ---------- Regime badge ---------- */
+  .regime-badge{font-size:.78rem;line-height:1.45;border-radius:2px;padding:9px 11px;border:1px solid;border-left-width:4px;}
+  .regime-badge b{font-weight:700;}
+  .regime-badge.wait{background:var(--paper-2);border-color:var(--line);color:var(--muted);font-style:italic;}
+  .regime-badge.i{background:rgba(0,141,198,.09);border-color:var(--azure);color:var(--navy);}
+  .regime-badge.ii{background:var(--amber-bg);border-color:var(--amber);color:var(--amber);}
+
+  /* ---------- Glossário ---------- */
+  .glossario details{border:1px solid var(--line);border-radius:2px;margin-bottom:10px;background:#fff;overflow:hidden;}
+  .glossario summary{cursor:pointer;padding:13px 16px;font-family:'Archivo',sans-serif;font-weight:700;font-size:.92rem;color:var(--navy);list-style:none;display:flex;align-items:center;gap:10px;transition:background .15s;}
+  .glossario summary::-webkit-details-marker{display:none;}
+  .glossario summary::before{content:"+";display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:2px;background:var(--navy);color:#fff;font-size:.9rem;flex:0 0 auto;}
+  .glossario details[open] summary::before{content:"\2212";background:var(--azure);}
+  .glossario summary:hover{background:var(--paper);}
+  .glossario summary b{color:var(--azure);font-weight:700;}
+  .gloss-body{padding:4px 18px 18px;border-top:1px solid var(--line);}
+  .gloss-body dl{margin:8px 0 0;}
+  .gloss-body dt{font-weight:700;font-size:.84rem;color:var(--navy);margin-top:13px;font-family:'IBM Plex Sans',sans-serif;}
+  .gloss-body dd{margin:3px 0 0;font-size:.84rem;color:#2f3e4d;line-height:1.55;font-family:'Spectral',serif;}
+  .gloss-body dd b{color:var(--navy);}
+  .gloss-warn{margin-top:16px;font-size:.82rem;background:var(--red-bg);border:1px solid var(--red);border-left-width:4px;border-radius:2px;padding:11px 13px;color:#5e2020;line-height:1.5;}
+  .gloss-warn b{color:var(--red);}
+
+  /* ---------- Print ---------- */
+  @media print{
+    body{background:#fff;}
+    body::before{display:none;}
+    header.masthead, .lead{display:none !important;}
+    .no-print{display:none !important;}
+    .grid{display:block !important;}
+    .wrap{padding:0;max-width:none;}
+    #printRoot{box-shadow:none;border:none;padding:0;}
+    #printRoot::after{display:none;}
+    #resultArea > :not(#certWrap){display:none !important;}
+    #certWrap{margin-top:0;}
+    #certidao{box-shadow:none;border:1px solid var(--navy);}
+    @page{margin:18mm;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <svg class="seal" viewBox="0 0 77 39" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="TCE-RJ">
+      <rect x="0" y="0" width="41" height="4" fill="#0d2548"/>
+      <rect x="41" y="1" width="1" height="3" fill="#0d2548"/>
+      <rect x="16" y="4" width="3" height="35" fill="#0d2548"/>
+      <rect x="0" y="7" width="15" height="4" fill="#008dc6"/>
+      <rect x="15" y="7" width="1" height="1" fill="#0d2548"/>
+      <rect x="23" y="7" width="18" height="4" fill="#008dc6"/>
+      <rect x="15" y="8" width="1" height="3" fill="#008dc6"/>
+      <rect x="22" y="8" width="1" height="30" fill="#008dc6"/>
+      <rect x="41" y="8" width="1" height="3" fill="#008dc6"/>
+      <rect x="23" y="11" width="3" height="28" fill="#008dc6"/>
+      <rect x="0" y="14" width="15" height="4" fill="#74bb41"/>
+      <rect x="15" y="14" width="1" height="1" fill="#0d2548"/>
+      <rect x="29" y="14" width="12" height="4" fill="#74bb41"/>
+      <rect x="45" y="14" width="8" height="3" fill="#74bb41"/>
+      <rect x="64" y="14" width="3" height="15" fill="#74bb41"/>
+      <rect x="15" y="15" width="1" height="3" fill="#74bb41"/>
+      <rect x="41" y="15" width="1" height="2" fill="#74bb41"/>
+      <rect x="53" y="15" width="2" height="3" fill="#74bb41"/>
+      <rect x="55" y="16" width="1" height="7" fill="#74bb41"/>
+      <rect x="45" y="17" width="3" height="15" fill="#74bb41"/>
+      <rect x="56" y="17" width="1" height="5" fill="#74bb41"/>
+      <rect x="29" y="18" width="4" height="13" fill="#74bb41"/>
+      <rect x="54" y="18" width="1" height="6" fill="#74bb41"/>
+      <rect x="36" y="21" width="5" height="4" fill="#74bb41"/>
+      <rect x="53" y="21" width="1" height="9" fill="#74bb41"/>
+      <rect x="41" y="22" width="1" height="2" fill="#74bb41"/>
+      <rect x="48" y="22" width="1" height="3" fill="#74bb41"/>
+      <rect x="51" y="22" width="2" height="5" fill="#74bb41"/>
+      <rect x="49" y="23" width="2" height="2" fill="#74bb41"/>
+      <rect x="54" y="26" width="1" height="5" fill="#74bb41"/>
+      <rect x="52" y="27" width="1" height="1" fill="#74bb41"/>
+      <rect x="55" y="27" width="1" height="5" fill="#74bb41"/>
+      <rect x="33" y="28" width="8" height="4" fill="#74bb41"/>
+      <rect x="63" y="28" width="1" height="4" fill="#74bb41"/>
+      <rect x="41" y="29" width="1" height="2" fill="#74bb41"/>
+      <rect x="56" y="29" width="1" height="3" fill="#74bb41"/>
+      <rect x="59" y="29" width="4" height="3" fill="#74bb41"/>
+      <rect x="64" y="29" width="2" height="2" fill="#74bb41"/>
+      <rect x="57" y="30" width="1" height="2" fill="#74bb41"/>
+      <rect x="30" y="31" width="3" height="1" fill="#74bb41"/>
+      <rect x="26" y="35" width="16" height="3" fill="#008dc6"/>
+      <rect x="26" y="38" width="15" height="1" fill="#008dc6"/>
+    </svg>
+    <div>
+      <h1>Calculadora de Prescrição</h1>
+      <div class="sub">Secretaria-Geral de Controle Externo</div>
+    </div>
+    <div class="ref">
+      <b>Base normativa:</b> Orientação Técnica SGE nº 1/2026;<br>art. 5º-A da LOTCERJ (LC Est. 220/2024);<br>Acórdão TCE-RJ 85450/2024;<br>art. 2º-A da Lei Fed. 9.873/1999.
+    </div>
+  </header>
+
+  <p class="lead">Ferramenta de apoio à aferição da prescrição das pretensões punitiva, ressarcitória e executória. Informe os marcos do processo; o sistema aplica o prazo quinquenal, as interrupções, as suspensões e a regra de transição, emitindo certidão da situação na data atual.</p>
+
+  <div class="grid">
+
+    <!-- ============ FORM ============ -->
+    <section class="panel no-print">
+      <p class="section-tag">Entrada de dados</p>
+      <h2 class="section-tit">Parâmetros do processo</h2>
+
+      <fieldset>
+        <!-- 0. Importação do agente MIA -->
+        <div class="block" id="miaBlock">
+          <details id="miaDetails">
+            <summary style="cursor:pointer;font-weight:700;">&#129302; Importar ficha do agente MARCO (MIA)</summary>
+            <p style="font-size:.85em;color:#555;margin:8px 0 6px;">Não é preciso ler nem entender o quadro técnico do agente: <b>copie a resposta do MARCO</b> (o botão de copiar do quadro, ou a resposta inteira) e <b>cole abaixo</b>. A calculadora encontra o bloco sozinha e preenche o formulário. Havendo mais de um recorte, cole um por vez. Depois de importar, <b>você pode ajustar qualquer campo</b> (por exemplo, incluir ou retirar um marco objeto de deliberação) e clicar em Calcular novamente: o restante do preenchimento é aproveitado.</p>
+            <textarea id="miaJson" rows="6" style="width:100%;font-family:monospace;font-size:.8em;box-sizing:border-box;" placeholder='{"especie":"punitiva","data_ato":"2022-09-15", ...}'></textarea>
+            <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button type="button" onclick="importarMIA()">Importar e preencher</button>
+              <label style="font-size:.85em;"><input type="checkbox" id="miaAutoCalc" checked> calcular automaticamente</label>
+            </div>
+            <div id="miaStatus" style="margin-top:8px;"></div>
+          </details>
+        </div>
+
+        <!-- 1. Identificação -->
+        <div class="block">
+          <div class="block-head"><span class="n">1</span> Identificação</div>
+          <div class="row2">
+            <label class="fld"><span class="lab">Nº do processo</span>
+              <input type="text" id="numProc" placeholder="000.000-0/26"></label>
+            <label class="fld"><span class="lab">Interessado / responsável</span>
+              <input type="text" id="interessado" placeholder="opcional"></label>
+          </div>
+          <label class="fld"><span class="lab">Objeto <span class="hint">(opcional)</span></span>
+            <input type="text" id="objeto" placeholder="ex.: exame de conformidade de contrato"></label>
+        </div>
+
+        <!-- 2. Pretensão e termo inicial -->
+        <div class="block">
+          <div class="block-head"><span class="n">2</span> Pretensão e termo inicial
+            <span class="help"><button type="button" class="help-btn" onclick="event.preventDefault();event.stopPropagation();toggleHelp(this)" aria-label="Ajuda">?</button><span class="help-pop">O termo inicial varia conforme o regime do art. 2º. <b>Inciso I</b> — termo = <b>data do ato</b> (ou da cessação) — aplica-se a processos autuados após 18/07/2024 <b>ou</b> a infrações a partir de 18/07/2021; em <b>ambas</b> as hipóteses o termo é a data do ato (a data de autuação só serve para enquadrar o regime). <b>Inciso II</b> — termo = <b>data da ciência</b> pelo TCE-RJ — para os demais. Executória: trânsito em julgado (art. 3º).</span></span>
+          </div>
+          <label class="fld"><span class="lab">Espécie da pretensão</span></label>
+          <div class="seg" id="tipoSeg" style="margin-bottom:14px;">
+            <label><input type="radio" name="tipo" value="punitiva" checked><span>Punitiva</span></label>
+            <label><input type="radio" name="tipo" value="ressarcitória"><span>Ressarcitória</span></label>
+            <label><input type="radio" name="tipo" value="executória"><span>Executória</span></label>
+          </div>
+
+          <div class="row2">
+            <label class="fld"><span class="lab">Data do ato / cessação
+              <span class="help"><button type="button" class="help-btn" onclick="event.preventDefault();event.stopPropagation();toggleHelp(this)" aria-label="Ajuda">?</button><span class="help-pop">Na infração <b>permanente ou continuada</b>, use a data em que cessou. Esta data define o regime do art. 2º e a incidência da transição do art. 8º (atos anteriores a 18/07/2021).</span></span>
+              </span>
+              <input type="date" id="dataAto" oninput="updateRegime()"></label>
+            <label class="fld" id="autuacaoFld"><span class="lab">Data de autuação do processo
+              <span class="hint">(art. 2º, I, “a”)</span>
+              <span class="help"><button type="button" class="help-btn" onclick="event.preventDefault();event.stopPropagation();toggleHelp(this)" aria-label="Ajuda">?</button><span class="help-pop">Usada apenas para <b>enquadrar o regime</b>: autuação após 18/07/2024 já leva ao inciso I. <b>Não é o termo inicial</b> — neste regime o termo é sempre a <b>data do ato</b>.</span></span>
+              </span>
+              <input type="date" id="dataAutuacao" oninput="updateRegime()"></label>
+          </div>
+
+          <label class="fld" id="regimeFld"><span class="lab">Regime de contagem do termo inicial
+            <span class="help"><button type="button" class="help-btn" onclick="event.preventDefault();event.stopPropagation();toggleHelp(this)" aria-label="Ajuda">?</button><span class="help-pop">Deixe em <b>Automático</b> para o sistema detectar o regime pelas datas de ato e autuação. Force o inciso apenas quando o caso concreto exigir (ex.: infração permanente).</span></span>
+            </span></label>
+          <div class="seg" id="regimeSeg" style="margin-bottom:10px;">
+            <label><input type="radio" name="regime" value="auto" checked onchange="updateRegime()"><span>Automático</span></label>
+            <label><input type="radio" name="regime" value="I" onchange="updateRegime()"><span>Inciso I &middot; ato</span></label>
+            <label><input type="radio" name="regime" value="II" onchange="updateRegime()"><span>Inciso II &middot; ciência</span></label>
+          </div>
+          <div id="regimeBadge" class="regime-badge wait">Informe a data do ato e/ou de autuação para detectar o regime (art. 2º).</div>
+
+          <label class="fld" id="critFld" style="margin-top:14px;"><span class="lab">Critério da regra de transição <span class="hint">(art. 8º; só para atos anteriores a 18/07/2021)</span></span></label>
+          <div class="seg" id="critSeg" style="margin-bottom:6px;">
+            <label><input type="radio" name="criterioTrans" value="vencedor" checked><span>Voto vencedor</span></label>
+            <label><input type="radio" name="criterioTrans" value="teleologico"><span>Teleológico (voto revisor)</span></label>
+          </div>
+          <div style="font-size:.8em;color:#555;margin-bottom:10px;">Voto vencedor (Acórdão 85450/2024): o regime anterior só prevalece se consumado até 18/07/2024. Teleológico (voto revisor, item V, admitido pela SGE): prevalece a data mais precoce entre a contagem do regime anterior e a da transição.</div>
+
+          <!-- Inciso II: regime anterior, termo na ciência -->
+          <div id="cienciaWrap" style="display:none;margin-top:14px;">
+            <label class="fld"><span class="lab">Hipótese de ciência <span class="hint">(art. 2º, II)</span>
+              <span class="help"><button type="button" class="help-btn" onclick="event.preventDefault();event.stopPropagation();toggleHelp(this)" aria-label="Ajuda">?</button><span class="help-pop">Marco da ciência pelo TCE-RJ: <b>a)</b> inserção nos sistemas; <b>b)</b> ingresso do processo (conformidade, representações passivas, denúncias); <b>c)</b> início da Auditoria; <b>d)</b> recebimento do apuratório (Prestações/Tomadas de Contas); <b>e)</b> 1ª submissão ao Relator.</span></span>
+              </span>
+              <select id="hipotese"></select></label>
+            <label class="fld"><span class="lab">Data da ciência pelo TCE-RJ <span class="hint">(= termo inicial)</span></span>
+              <input type="date" id="dataCiencia"></label>
+          </div>
+
+          <!-- Executória: termo no trânsito em julgado -->
+          <div id="execWrap" style="display:none;margin-top:14px;">
+            <label class="fld"><span class="lab">Data do trânsito em julgado <span class="hint">(art. 3º — termo inicial)</span></span>
+              <input type="date" id="dataTransito"></label>
+          </div>
+        </div>
+
+        <!-- 3. Interrupções -->
+        <div class="block">
+          <div class="block-head"><span class="n">3</span> Marcos interruptivos <span class="hint" style="text-transform:none;letter-spacing:0;font-weight:400;">(art. 4º / 5º — reiniciam a contagem)</span>
+            <span class="help"><button type="button" class="help-btn" onclick="event.stopPropagation();toggleHelp(this)" aria-label="Ajuda">?</button><span class="help-pop">Cada marco <b>zera e reinicia</b> os 5 anos. Use o “?” de cada linha para ver o que caracteriza o ato escolhido. <b>Atenção:</b> a comunicação para diligência simples de saneamento (mero envio de documentos) <b>não</b> interrompe (art. 4º, §1º, II).</span></span>
+          </div>
+          <div id="intrList"></div>
+          <button type="button" class="add-btn" onclick="addIntr()">+ Adicionar interrupção</button>
+        </div>
+
+        <!-- 4. Suspensões -->
+        <div class="block">
+          <div class="block-head"><span class="n">4</span> Suspensões <span class="hint" style="text-transform:none;letter-spacing:0;font-weight:400;">(art. 6º — paralisam o prazo)</span>
+            <span class="help"><button type="button" class="help-btn" onclick="event.stopPropagation();toggleHelp(this)" aria-label="Ajuda">?</button><span class="help-pop">A suspensão <b>não zera</b> o prazo: apenas o paralisa pelo período suspenso, deslocando a data final. Deixe o campo “fim” vazio se a suspensão estiver <b>em curso</b>.</span></span>
+          </div>
+          <div id="suspList"></div>
+          <button type="button" class="add-btn" onclick="addSusp()">+ Adicionar suspensão</button>
+        </div>
+
+        <!-- 5. Intercorrente + análise -->
+        <div class="block">
+          <div class="block-head"><span class="n">5</span> Prescrição intercorrente &amp; data da análise</div>
+          <label class="fld"><span class="lab">Último ato de efetivo impulso ou instrução <span class="hint">(art. 7º — opcional)</span>
+            <span class="help"><button type="button" class="help-btn" onclick="event.preventDefault();event.stopPropagation();toggleHelp(this)" aria-label="Ajuda">?</button><span class="help-pop">Conta o <b>último ato de efetivo impulso ou instrução do processo</b>, oriundo do Corpo Instrutivo, do MPE ou do Corpo Deliberativo (art. 7º, § 1º). Atos de mero expediente <b>não</b> interrompem a intercorrente. Prazo: 5 anos até 18/09/2024; 3 anos após (art. 7º, I e II). Períodos de suspensão do art. 6º não se computam (§ 2º).</span></span>
+            </span>
+            <input type="date" id="ultimoAto"></label>
+          <label class="fld"><span class="lab">Data da análise / da certidão</span>
+            <input type="date" id="dataAnalise"></label>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button class="btn btn-primary" onclick="calcular()">Calcular &amp; emitir certidão</button>
+        <button class="btn btn-ghost" onclick="limpar()">Limpar</button>
+      </div>
+    </section>
+
+    <!-- ============ RESULTS ============ -->
+    <section>
+      <div class="panel" id="printRoot">
+        <p class="section-tag no-print">Resultado</p>
+        <h2 class="section-tit no-print">Memória de cálculo</h2>
+        <div id="resultArea">
+          <div class="placeholder">Preencha os parâmetros e clique em <b>Calcular</b> para gerar a memória de cálculo e a certidão de prescrição.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ GLOSSÁRIO ============ -->
+  <section class="panel glossario no-print" style="margin-top:30px;">
+    <p class="section-tag">Apoio à instrução</p>
+    <h2 class="section-tit">Glossário do informante processual</h2>
+    <p style="font-size:.85rem;color:var(--muted);margin:-8px 0 18px;font-family:'Spectral',serif;font-style:italic;">Para identificar corretamente, no processo, o ato apto a interromper, suspender ou marcar o início da prescrição.</p>
+
+    <details open>
+      <summary>Atos que <b>interrompem</b> a prescrição (art. 4º) — zeram e reiniciam a contagem</summary>
+      <div class="gloss-body">
+        <dl>
+          <dt>Art. 4º, I — Comunicação, notificação ou citação</dt>
+          <dd>Data da <b>decisão</b> que determina o chamamento do responsável <i>para os fatos que dão causa à pretensão</i>: obtenção de esclarecimentos (comunicação) ou apresentação de defesa (notificação/citação). Marco é a data da decisão, não a da expedição/recebimento.</dd>
+          <dt>Art. 4º, II, “a” — Realização de Auditoria</dt>
+          <dd>Data da decisão que <b>determina a Auditoria</b> (ato inequívoco de apuração do fato).</dd>
+          <dt>Art. 4º, II, “b” — Tomada de Contas Especial (TCE)</dt>
+          <dd>Data da decisão que <b>determina a instauração</b> de TCE. Sugere-se, no mesmo ato, medidas para remessa tempestiva e a comunicação dos responsáveis já identificados.</dd>
+          <dt>Art. 4º, III — Decisão condenatória recorrível</dt>
+          <dd>Data da decisão de mérito que <b>condena</b> e ainda admite recurso.</dd>
+          <dt>Art. 4º, IV — Tentativa de solução conciliatória</dt>
+          <dd>Ato inequívoco que manifeste expressamente a tentativa de <b>conciliação</b> no âmbito interno da Administração estadual.</dd>
+          <dt>Art. 4º, § 3º — Recursos</dt>
+          <dd>Decisões em <b>recurso de reconsideração</b> e em <b>embargos de declaração</b> também interrompem.</dd>
+          <dt>Art. 5º — Pretensão executória</dt>
+          <dd>Interrompe-se nas hipóteses do <b>art. 2º-A da Lei Federal nº 9.873/1999</b> (ex.: citação do devedor, despacho que ordena a execução/cobrança, atos inequívocos de cobrança da dívida).</dd>
+        </dl>
+        <div class="gloss-warn"><b>Atenção — o que NÃO interrompe (art. 4º, § 1º, II):</b> a <i>comunicação para diligência simples</i> de saneamento do processo (mero encaminhamento de documentos ou esclarecimentos) <b>não</b> interrompe a prescrição. Nesse caso, sugere-se comunicar os responsáveis já identificados, pois é essa comunicação que interrompe.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary>Atos que <b>suspendem</b> a prescrição (art. 6º) — paralisam, sem zerar</summary>
+      <div class="gloss-body">
+        <dl>
+          <dt>Art. 6º, I — Prejudicialidade externa</dt>
+          <dd>Sobrestamento quando o mérito depende da solução de <b>questão conexa em outro processo</b> (inclusive fora do TCE-RJ) com efeitos capazes de influir no resultado. A suspensão vai do sobrestamento até a cessação da prejudicial.</dd>
+          <dt>Art. 6º, II — Termo de Ajustamento de Gestão (TAG)</dt>
+          <dd>Conta-se da <b>publicação</b> do TAG no Diário Oficial e no sítio do jurisdicionado.</dd>
+        </dl>
+      </div>
+    </details>
+
+    <details>
+      <summary>Termo inicial (arts. 2º e 3º) — quando o prazo começa</summary>
+      <div class="gloss-body">
+        <dl>
+          <dt>Regime do ato (art. 2º, I)</dt>
+          <dd>Termo = <b>data do ato</b> (ou da cessação). Vale se o processo foi <b>autuado após 18/07/2024</b> <u>ou</u> a <b>infração ocorreu a partir de 18/07/2021</b>.</dd>
+          <dt>Regime da ciência (art. 2º, II)</dt>
+          <dd>Para os demais (regime anterior). Termo = data em que o TCE-RJ <b>tomou conhecimento</b>: (a) inserção correta nos sistemas; (b) ingresso do processo (conformidade, representações passivas, denúncias); (c) início da Auditoria; (d) recebimento do procedimento apuratório (Prestações/Tomadas de Contas); (e) 1ª submissão ao Relator (demais casos).</dd>
+          <dt>Executória (art. 3º)</dt>
+          <dd>Termo = data do <b>trânsito em julgado</b> da decisão.</dd>
+        </dl>
+      </div>
+    </details>
+
+    <details>
+      <summary>Prescrição intercorrente (art. 7º) e regra de transição (art. 8º)</summary>
+      <div class="gloss-body">
+        <dl>
+          <dt>Intercorrente (art. 7º)</dt>
+          <dd>Ocorre se a <b>tramitação ficar paralisada</b> por mais de 5 anos (até 18/09/2024) ou 3 anos (após). Interrompe-se por <b>atos de efetivo impulso ou instrução do processo</b> (Corpo Instrutivo, MPE ou Corpo Deliberativo); atos de mero expediente não a interrompem (art. 7º, § 1º). Os períodos de suspensão do art. 6º não se computam (§ 2º).</dd>
+          <dt>Transição (art. 8º)</dt>
+          <dd>Para atos <b>anteriores a 18/07/2021</b> cujo prazo <b>não se consumou</b> pelos critérios do regime anterior (ciência do art. 2º, II + marcos do Cap. II), a prescrição opera em <b>2 anos a partir de 18/07/2024</b>, observados os marcos: inciso I para processos autuados até 18/07/2024, inciso II para os autuados depois, com o mesmo efeito. Consumada até 18/07/2024, impõe-se o reconhecimento pelo regime anterior (Acórdão 85450/2024, baliza VI).</dd>
+        </dl>
+      </div>
+    </details>
+  </section>
+
+  <p class="footnote">
+    <b>Sobre a metodologia.</b> O prazo é de 5 anos (art. 1º). As <b>interrupções</b> zeram a contagem, reiniciando-a da data do marco; verifica-se, entre marcos, se a prescrição já se consumara. As <b>suspensões</b> não zeram, apenas deslocam o termo final pelo número de dias suspensos. Para atos anteriores a 18/07/2021 aplica-se o <b>art. 8º</b> (inciso I para processos autuados até 18/07/2024; inciso II para os autuados depois, com o mesmo efeito): consumada a contagem do regime anterior (ciência mais antiga + marcos do Cap. II) até 18/07/2024, reconhece-se a prescrição pelo regime anterior (baliza VI do Acórdão 85450/2024); não consumada, a prescrição opera em <b>2 anos a contar de 18/07/2024</b>, observados os marcos posteriores (reinício bienal por marco, conforme o voto condutor; a OT é silente). Por opção do informante, admite-se a interpretação teleológica do voto revisor do Acórdão 85450/2024, pela qual prevalece a data mais precoce entre a contagem do regime anterior e a da transição. A <b>prescrição intercorrente</b> (art. 7º) é aferida pelo intervalo desde o último ato de efetivo <b>impulso ou instrução</b> (5 anos até 18/09/2024; 3 anos após), excluídos os períodos de suspensão do art. 6º (§ 2º). A ferramenta processa <b>um cenário por execução</b>, de modo que conjuntos de atos ou responsáveis com termos ou marcos distintos são calculados em recortes separados. Esta é uma ferramenta de <b>apoio</b>, não substituindo a análise jurídica da autoridade competente e demandando revisão das hipóteses adotadas e da contagem dies a quo conforme o caso concreto.
+  </p>
+</div>
+
+<script>
+/* =================== Constantes legais =================== */
+const LAW_START   = new Date(2024,6,18);  // 18/07/2024
+const ACT_THRESH  = new Date(2021,6,18);  // 18/07/2021
+const INTERC_CHG  = new Date(2024,8,18);  // 18/09/2024 (art. 7º, I e II da OT SGE 1/2026)
+const TRANS_REST  = 2; // reinício após marco na transição (voto condutor do Acórdão 85450/2024; a OT é silente)
+const URG_RED     = 180; // dias restantes — sinalização vermelha (tramitações demoradas no TCE)
+const URG_CRIT    = 30;  // dias restantes — alerta crítico especial
+const TRANS_BASE  = new Date(2026,6,18);  // 18/07/2026 (referência didática)
+
+/* =================== Utilidades de data =================== */
+function parseD(s){ if(!s) return null; const p=s.split('-').map(Number); return new Date(p[0],p[1]-1,p[2]); }
+function fmt(d){ if(!d) return '—'; return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear(); }
+function addYears(d,y){ const nd=new Date(d.getTime()); const day=nd.getDate(); nd.setFullYear(nd.getFullYear()+y); if(nd.getDate()!==day) nd.setDate(0); return nd; }
+function addDays(d,n){ const nd=new Date(d.getTime()); nd.setDate(nd.getDate()+n); return nd; }
+function daysBetween(a,b){ return Math.round((b-a)/86400000); }
+function minD(a,b){ if(!a) return b; if(!b) return a; return a<b?a:b; }
+
+/* =================== Núcleo de cálculo =================== */
+// Calcula o termo final a partir de um início, absorvendo suspensões na janela.
+function deadlineFrom(start, susp, years){
+  let deadline = addYears(start, years);
+  let ongoing=false, ongoingSince=null, added=0;
+  const used = susp.map(()=>false);
+  let changed=true;
+  while(changed){
+    changed=false;
+    for(let i=0;i<susp.length;i++){
+      if(used[i]||!susp[i].ini) continue;
+      const s=susp[i];
+      if(s.ini>=start && s.ini<deadline){
+        used[i]=true; changed=true;
+        if(!s.fim){ ongoing=true; ongoingSince=s.ini; }
+        else { const dd=daysBetween(s.ini,s.fim); if(dd>0){ deadline=addDays(deadline,dd); added+=dd; } }
+      }
+    }
+  }
+  return {deadline, ongoing, ongoingSince, added};
+}
+
+// Engine genérica com interrupções. firstYears = prazo do 1º segmento; restYears = prazo após interrupção.
+function runEngine(termo, interrupcoes, suspensoes, firstYears, restYears){
+  const ints = interrupcoes.filter(x=>x.data).sort((a,b)=>a.data-b.data);
+  let start = termo, isFirst=true;
+  const segs=[];
+  for(const it of ints){
+    const yrs = isFirst?firstYears:restYears;
+    const r = deadlineFrom(start, suspensoes, yrs);
+    if(r.ongoing){
+      segs.push({start, deadline:null, ongoing:true, since:r.ongoingSince, years:yrs, intAt:it.data});
+      start=it.data; isFirst=false; continue;
+    }
+    if(it.data >= r.deadline){
+      segs.push({start, deadline:r.deadline, years:yrs, consBefore:true});
+      return {date:r.deadline, ongoing:false, consBefore:true, segs};
+    }
+    segs.push({start, deadline:r.deadline, years:yrs, intAt:it.data});
+    start=it.data; isFirst=false;
+  }
+  const yrs = isFirst?firstYears:restYears;
+  const fin = deadlineFrom(start, suspensoes, yrs);
+  segs.push({start, deadline:fin.deadline, ongoing:fin.ongoing, since:fin.ongoingSince, years:yrs, added:fin.added, final:true});
+  return {date: fin.ongoing?null:fin.deadline, ongoing:fin.ongoing, since:fin.ongoingSince, segs};
+}
+
+/* =================== Hipóteses de ciência (art. 2º, II) =================== */
+const HIP_II = [
+  ['IIa', 'Alínea “a” — Inserção correta de dados/documentos nos sistemas do TCE-RJ'],
+  ['IIb', 'Alínea “b” — Ingresso do processo (conformidade / representações passivas / denúncias)'],
+  ['IIc', 'Alínea “c” — Início da Auditoria'],
+  ['IId', 'Alínea “d” — Recebimento do procedimento apuratório (Prestação/Tomada de Contas)'],
+  ['IIe', 'Alínea “e” — Primeira submissão ao Relator (demais situações)']
+];
+const INTR_OPTS = [
+  'Art. 4º, I — Decisão que determina comunicação/notificação/citação',
+  'Art. 4º, II, “a” — Decisão que determina Auditoria',
+  'Art. 4º, II, “b” — Decisão que determina Tomada de Contas Especial',
+  'Art. 4º, III — Decisão condenatória recorrível',
+  'Art. 4º, IV — Tentativa de solução conciliatória',
+  'Art. 4º, § 3º — Decisão em recurso de reconsideração / embargos',
+  'Art. 5º — Pretensão executória (art. 2º-A da Lei 9.873/1999)'
+];
+const SUSP_OPTS = [
+  'Art. 6º, I — Sobrestamento por prejudicialidade externa',
+  'Art. 6º, II — Termo de Ajustamento de Gestão (TAG)'
+];
+const INTR_TIPS = [
+  'Conta da <b>data da decisão</b> que determina o chamamento do responsável quanto aos fatos da pretensão — não da expedição nem do recebimento.',
+  'Data da decisão que <b>determina a Auditoria</b> (ato inequívoco de apuração do fato).',
+  'Data da decisão que <b>determina a instauração</b> da Tomada de Contas Especial.',
+  'Data da <b>decisão condenatória</b> de mérito ainda sujeita a recurso.',
+  'Ato que manifeste expressamente <b>tentativa de conciliação</b> no âmbito interno da Administração estadual.',
+  'Decisão em <b>recurso de reconsideração</b> ou <b>embargos de declaração</b> (art. 4º, §3º).',
+  'Pretensão <b>executória</b>: hipóteses do art. 2º-A da Lei 9.873/1999 (ex.: citação, despacho que ordena a cobrança, atos inequívocos de cobrança).'
+];
+const SUSP_TIPS = [
+  '<b>Prejudicialidade externa</b>: o mérito depende de questão conexa em outro processo (mesmo fora do TCE-RJ). Suspende do sobrestamento até a solução da prejudicial.',
+  'Conta da <b>publicação</b> do TAG no Diário Oficial e no sítio do jurisdicionado.'
+];
+function hpop(text){return `<span class="help ar"><button type="button" class="help-btn" onclick="event.stopPropagation();toggleHelp(this)" aria-label="Ajuda">?</button><span class="help-pop">${text}</span></span>`;}
+function toggleHelp(btn){
+  const h=btn.parentNode, open=h.classList.contains('open');
+  document.querySelectorAll('.help.open').forEach(e=>e.classList.remove('open'));
+  if(!open) h.classList.add('open');
+}
+function updRowTip(sel,kind){
+  const pop=sel.closest('.dyn-row').querySelector('.help-pop');
+  if(pop) pop.innerHTML=(kind==='intr'?INTR_TIPS:SUSP_TIPS)[+sel.value]||'';
+}
+document.addEventListener('click',e=>{ if(!e.target.closest('.help')) document.querySelectorAll('.help.open').forEach(el=>el.classList.remove('open')); });
+
+/* =================== UI dinâmica =================== */
+function val(id){ return document.getElementById(id).value; }
+function tipoAtual(){ return document.querySelector('input[name=tipo]:checked').value; }
+
+function fillHipotese(){
+  const sel=document.getElementById('hipotese');
+  sel.innerHTML='';
+  HIP_II.forEach(o=>{ const op=document.createElement('option'); op.value=o[0]; op.textContent=o[1]; sel.appendChild(op); });
+}
+function hipDesc(){ const s=document.getElementById('hipotese'); return s.options[s.selectedIndex]?.text||''; }
+
+// Detecta o regime do art. 2º a partir das datas: inciso I se autuado após 18/07/2024
+// OU infração a partir de 18/07/2021; caso contrário, inciso II (ciência).
+function detectRegime(){
+  const ato=parseD(val('dataAto')), aut=parseD(val('dataAutuacao'));
+  if((aut && aut>LAW_START) || (ato && ato>=ACT_THRESH)) return 'I';
+  if(ato || aut) return 'II';
+  return null;
+}
+function regimeEscolhido(){
+  const m=document.querySelector('input[name=regime]:checked').value;
+  return (m==='auto') ? detectRegime() : m;
+}
+function updateRegime(){
+  const exec = tipoAtual()==='executória';
+  document.getElementById('execWrap').style.display = exec?'block':'none';
+  document.getElementById('regimeFld').style.display = exec?'none':'block';
+  document.getElementById('regimeSeg').style.display = exec?'none':'flex';
+  document.getElementById('autuacaoFld').style.display = exec?'none':'block';
+  const badge=document.getElementById('regimeBadge');
+  if(exec){ document.getElementById('cienciaWrap').style.display='none'; badge.style.display='none'; return; }
+  badge.style.display='block';
+  const reg=regimeEscolhido();
+  const ato=parseD(val('dataAto'));
+  const auto=document.querySelector('input[name=regime]:checked').value==='auto';
+  document.getElementById('cienciaWrap').style.display = (reg==='II' || (ato && ato<ACT_THRESH))?'block':'none';
+  if(!reg){
+    badge.className='regime-badge wait';
+    badge.innerHTML='Informe a data do ato e/ou de autuação para detectar o regime (art. 2º).';
+  } else if(reg==='I'){
+    badge.className='regime-badge i';
+    badge.innerHTML=`<b>Inciso I${auto?' (detectado)':''}</b> &middot; termo inicial = <b>data do ato</b>${ato?' ('+fmt(ato)+')':' — preencha a data do ato'}.`
+      + (ato&&ato<ACT_THRESH?' Ato anterior a 18/07/2021: incide o <b>art. 8º</b>. Informe também a <b>data da ciência</b> abaixo para o teste de consumação sob o regime anterior.':'');
+  } else {
+    badge.className='regime-badge ii';
+    badge.innerHTML=`<b>Inciso II${auto?' (detectado)':''}</b> &middot; regime anterior: termo inicial = <b>data da ciência</b> pelo TCE-RJ (selecione a alínea abaixo).`
+      + ' Ato anterior a 18/07/2021: sujeito ao <b>art. 8º</b> (teste de consumação até 18/07/2024; se não consumada, transição bienal).';
+  }
+}
+document.querySelectorAll('input[name=tipo]').forEach(r=>r.addEventListener('change',()=>{fillHipotese();updateRegime();}));
+
+function addIntr(date='',optIdx=0){
+  const list=document.getElementById('intrList');
+  const div=document.createElement('div'); div.className='dyn-row';
+  const opts = INTR_OPTS.map((o,i)=>`<option value="${i}">${o}</option>`).join('');
+  div.innerHTML=`<input type="date" class="intr-date" value="${date}">
+    <select class="intr-type" onchange="updRowTip(this,'intr')">${opts}</select>
+    ${hpop(INTR_TIPS[optIdx])}
+    <button type="button" class="del-btn" onclick="this.parentNode.remove();syncEmpty()">&times;</button>`;
+  list.appendChild(div); const s=div.querySelector('.intr-type'); s.selectedIndex=optIdx; updRowTip(s,'intr'); syncEmpty();
+}
+function addSusp(ini='',fim='',optIdx=0){
+  const list=document.getElementById('suspList');
+  const div=document.createElement('div'); div.className='dyn-row susp';
+  const opts = SUSP_OPTS.map((o,i)=>`<option value="${i}">${o}</option>`).join('');
+  div.innerHTML=`<input type="date" class="susp-ini" value="${ini}" title="início">
+    <input type="date" class="susp-fim" value="${fim}" title="fim (vazio = em curso)">
+    <select class="susp-type" onchange="updRowTip(this,'susp')">${opts}</select>
+    ${hpop(SUSP_TIPS[optIdx])}
+    <button type="button" class="del-btn" onclick="this.parentNode.remove();syncEmpty()">&times;</button>`;
+  list.appendChild(div); const s=div.querySelector('.susp-type'); s.selectedIndex=optIdx; updRowTip(s,'susp'); syncEmpty();
+}
+function syncEmpty(){
+  const i=document.getElementById('intrList'), s=document.getElementById('suspList');
+  i.querySelector('.empty-note')?.remove(); s.querySelector('.empty-note')?.remove();
+  if(!i.querySelector('.dyn-row')) i.insertAdjacentHTML('afterbegin','<div class="empty-note">Nenhuma interrupção informada.</div>');
+  if(!s.querySelector('.dyn-row')) s.insertAdjacentHTML('afterbegin','<div class="empty-note">Nenhuma suspensão informada.</div>');
+}
+
+function collectIntr(){
+  return [...document.querySelectorAll('#intrList .dyn-row')].map(r=>({
+    data:parseD(r.querySelector('.intr-date').value),
+    desc:INTR_OPTS[+r.querySelector('.intr-type').value]
+  })).filter(x=>x.data);
+}
+function collectSusp(){
+  return [...document.querySelectorAll('#suspList .dyn-row')].map(r=>({
+    ini:parseD(r.querySelector('.susp-ini').value),
+    fim:parseD(r.querySelector('.susp-fim').value),
+    desc:SUSP_OPTS[+r.querySelector('.susp-type').value]
+  })).filter(x=>x.ini);
+}
+
+/* =================== Cálculo principal =================== */
+function erro(area,msg){ area.innerHTML='<div class="placeholder" style="color:var(--red)">'+msg+'</div>'; }
+function pickEarliest(a,b,la,lb){
+  if(a.ongoing && b.ongoing) return {date:null,ongoing:true,since:a.since||b.since,fonte:'ambas suspensas'};
+  if(a.ongoing) return {date:b.date,ongoing:false,since:null,fonte:lb};
+  if(b.ongoing) return {date:a.date,ongoing:false,since:null,fonte:la};
+  if(a.date<=b.date) return {date:a.date,ongoing:false,since:null,fonte:la};
+  return {date:b.date,ongoing:false,since:null,fonte:lb};
+}
+
+function calcular(){
+  const tipo=tipoAtual();
+  const dataAto=parseD(val('dataAto'));
+  const analise=parseD(val('dataAnalise'))||new Date();
+  const ultimoAto=parseD(val('ultimoAto'));
+  const intrs=collectIntr();
+  const susps=collectSusp();
+  const area=document.getElementById('resultArea');
+
+  // --- termo inicial conforme o regime (art. 2º) e art. 8º (incisos I e II, mesmo efeito) ---
+  let termo, regimeUsado, hipText;
+  const reg = (tipo==='executória') ? null : regimeEscolhido();
+  const atoAntigo = (tipo!=='executória') && ((dataAto && dataAto<ACT_THRESH) || (!dataAto && reg==='II'));
+  if(tipo==='executória'){
+    termo=parseD(val('dataTransito')); regimeUsado='exec'; hipText='Art. 3º: trânsito em julgado da decisão';
+    if(!termo) return erro(area,'Informe a <b>data do trânsito em julgado</b> (art. 3º).');
+  } else {
+    if(!reg) return erro(area,'Informe a <b>data do ato</b> e/ou a <b>data de autuação</b> para definir o regime do art. 2º.');
+    if(atoAntigo){
+      termo=parseD(val('dataCiencia')); regimeUsado=reg;
+      hipText='Art. 2º, II c/c art. 8º: contagem do regime anterior pela ciência ('+hipDesc()+')';
+      if(!termo) return erro(area,'Ato anterior a 18/07/2021: informe a <b>data da ciência</b> (alínea MAIS ANTIGA aplicável do art. 2º, II, parágrafo único) para o teste de consumação sob o regime anterior (art. 8º).');
+    } else if(reg==='I'){
+      termo=dataAto; regimeUsado='I'; hipText='Art. 2º, I: data da prática do ato irregular / cessação';
+      if(!termo) return erro(area,'No regime do inciso I, o termo inicial é a <b>data do ato</b>: preencha-a.');
+    } else {
+      termo=parseD(val('dataCiencia')); regimeUsado='II'; hipText='Art. 2º, II: '+hipDesc();
+      if(!termo) return erro(area,'No regime do inciso II, informe a <b>data da ciência</b> pelo TCE-RJ.');
+    }
+  }
+
+  // --- contagem principal ---
+  // Executória / ato a partir de 18/07/2021: contagem plena de 5 anos do termo aplicável.
+  // Ato anterior a 18/07/2021 (art. 8º): a contagem principal é a do REGIME ANTERIOR (ciência).
+  const geral = runEngine(termo, intrs, susps, 5, 5);
+
+  // --- art. 8º: consumação até 18/07/2024 pelo regime anterior (baliza VI) OU transição bienal (incisos I/II) ---
+  let trans=null, transAplica=false, consumadaRegimeAnterior=false;
+  let criterioDiverge=false, altDate=null;
+  const criterio=(document.querySelector('input[name=criterioTrans]:checked')||{value:'vencedor'}).value;
+  let govDate=null, govFonte, ongoing=false, since=null;
+  if(!atoAntigo){
+    govDate=geral.date; ongoing=geral.ongoing; since=geral.since;
+    govFonte = (tipo==='executória') ? 'pretensão executória (arts. 3º e 5º)'
+             : 'contagem pela data do ato (art. 2º, I)';
+  } else {
+    consumadaRegimeAnterior = !!geral.date && !geral.ongoing && geral.date <= LAW_START;
+    if(consumadaRegimeAnterior){
+      govDate=geral.date; ongoing=false; since=null;
+      govFonte='regime anterior: consumação até 18/07/2024 (art. 8º, I, c/c baliza VI do Acórdão 85450/2024)';
+    } else {
+      transAplica=true;
+      const intrPos = intrs.filter(x=>x.data>LAW_START); // marcos após 18/07/2024
+      trans = runEngine(LAW_START, intrPos, susps, 2, TRANS_REST);
+      govDate=trans.date; ongoing=trans.ongoing; since=trans.since;
+      govFonte='transição do art. 8º, '+((parseD(val('dataAutuacao'))&&parseD(val('dataAutuacao'))>LAW_START)?'II':'I')+': 2 anos a contar de 18/07/2024, observados os marcos';
+      // Critério da transição: a contagem do regime anterior (ciência + todos os marcos) consuma antes do termo da transição?
+      const antDate=(!geral.ongoing && geral.date)?geral.date:null;
+      const trDate=(!trans.ongoing && trans.date)?trans.date:null;
+      criterioDiverge = !!antDate && (trans.ongoing || (trDate && antDate<trDate));
+      if(criterioDiverge){
+        if(criterio==='teleologico'){
+          altDate=trDate; govDate=antDate; ongoing=false; since=null;
+          govFonte='regime anterior, pela interpretação teleológica do voto revisor do Acórdão 85450/2024: consumação antes do termo da transição';
+        } else { altDate=antDate; }
+      }
+    }
+  }
+
+  // --- intercorrente (art. 7º) ---
+  let interc=null;
+  if(ultimoAto){
+    let dl = (ultimoAto>=INTERC_CHG) ? addYears(ultimoAto,3)
+                                     : minD(addYears(ultimoAto,5), addYears(INTERC_CHG,3));
+    // Art. 7º, § 2º: os períodos de suspensão do art. 6º não se computam (deslocam o limite)
+    let addedS=0, susOn=false, susSince=null;
+    const used=susps.map(()=>false); let changed=true;
+    while(changed){ changed=false;
+      susps.forEach((sp,i)=>{ if(used[i]||!sp.ini) return;
+        if(sp.ini>=ultimoAto && sp.ini<dl){ used[i]=true; changed=true;
+          if(!sp.fim){ susOn=true; susSince=sp.ini; }
+          else { const dd=daysBetween(sp.ini,sp.fim); if(dd>0){ dl=addDays(dl,dd); addedS+=dd; } } } });
+    }
+    interc={ ultimo:ultimoAto, deadline:dl, diasSusp:addedS, suspensa:susOn, susSince:susSince,
+             prescrita: !susOn && analise>=dl, dias: susOn?null:daysBetween(analise,dl) };
+  }
+
+  // --- status ---
+  let status, dias=null;
+  if(interc && interc.prescrita){ status='prescrita-interc'; }
+  else if(ongoing){ status='suspensa'; }
+  else if(govDate && analise>=govDate){ status='prescrita'; dias=daysBetween(govDate,analise); }
+  else { status='nao'; dias=govDate?daysBetween(analise,govDate):null; }
+
+  // --- gradação de urgência (sinalização operacional SGE): limite mais próximo,
+  //     considerando também a intercorrente (art. 7º) quando informada ---
+  let urg=null, urgDias=null, urgData=null, urgFonte=null;
+  if(status==='nao' && dias!==null){
+    urgDias=dias; urgData=govDate; urgFonte='consumação da pretensão';
+    if(interc && !interc.suspensa && interc.dias!==null && interc.dias<urgDias){
+      urgDias=interc.dias; urgData=interc.deadline; urgFonte='prescrição intercorrente (art. 7º)';
+    }
+    urg = (urgDias<=URG_CRIT)?'critico':((urgDias<=URG_RED)?'alto':'normal');
+  }
+
+  let critTexto='';
+  if(transAplica){
+    if(!criterioDiverge) critTexto=`Os critérios do voto condutor e da interpretação teleológica do voto revisor do Acórdão TCE-RJ nº 85450/2024 conduzem à mesma data de consumação.`;
+    else if(criterio==='teleologico') critTexto=`Adotada, por opção do informante, a interpretação teleológica exposta no voto revisor do Acórdão TCE-RJ nº 85450/2024 (item V), segundo a qual a regra de transição destina-se à adaptação do controle externo ao novo regime e não amplia o prazo prescricional em desfavor do jurisdicionado, aplicando-se o regime anterior no interregno quando dele decorrer resultado benéfico, em harmonia com o art. 8º, I, da Orientação Técnica SGE nº 1/2026, que condiciona a transição à não consumação do prazo segundo os critérios do regime anterior. O entendimento prevalecente no Acórdão (voto condutor) conduziria à consumação em ${altDate?fmt(altDate):'data dependente do fim da suspensão'}.`;
+    else critTexto=`Adotado o critério do voto condutor do Acórdão TCE-RJ nº 85450/2024 (balizas V e VI): o regime anterior somente prevalece se a prescrição se consumou integralmente até 18/07/2024; não consumada nessa data, aplica-se o prazo bienal de transição, observados os marcos interruptivos. A interpretação teleológica do voto revisor conduziria à consumação em ${fmt(altDate)}.`;
+  }
+
+  const dataAutuacaoCtx=parseD(val('dataAutuacao'));
+  const inciso8 = (dataAutuacaoCtx && dataAutuacaoCtx>LAW_START) ? 'II' : 'I';
+  const ctx={tipo,termo,dataAto,regimeUsado,hipText,analise,intrs,susps,geral,trans,transAplica,atoAntigo,consumadaRegimeAnterior,inciso8,criterio,criterioDiverge,altDate,critTexto,govDate,govFonte,ongoing,since,interc,status,dias,urg,urgDias,urgData,urgFonte};
+  renderResultado(area,ctx);
+  window._certCtx=ctx;
+}
+
+/* =================== Render =================== */
+
+function renderResultado(area,c){
+  let verdict='';
+  if(c.status==='prescrita'){
+    verdict=`<div class="verdict bad"><div class="vstatus"><span class="dot" style="background:var(--red)"></span>PRESCRITA</div><div class="vsub">Pretensão ${c.tipo} consumada em <b>${fmt(c.govDate)}</b> — há ${c.dias} dia(s) na data da análise.</div></div>`;
+  } else if(c.status==='prescrita-interc'){
+    verdict=`<div class="verdict bad"><div class="vstatus"><span class="dot" style="background:var(--red)"></span>PRESCRIÇÃO INTERCORRENTE</div><div class="vsub">Paralisação consumada em <b>${fmt(c.interc.deadline)}</b> (art. 7º), há ${Math.abs(c.interc.dias)} dia(s).</div></div>`;
+  } else if(c.status==='suspensa'){
+    verdict=`<div class="verdict warn"><div class="vstatus"><span class="dot" style="background:var(--amber)"></span>PRAZO SUSPENSO</div><div class="vsub">Contagem paralisada desde <b>${fmt(c.since)}</b> (art. 6º). A consumação não flui enquanto perdurar a suspensão.</div></div>`;
+  } else if(c.urg==='critico'){
+    verdict=`<div class="verdict critical"><div class="vstatus"><span class="dot" style="background:#fff"></span>&#9888; ALERTA CRÍTICO — ${c.urgDias} DIA(S)</div><div class="vsub">Pretensão ${c.tipo} <b>ainda não prescrita</b>, mas restam apenas <b>${c.urgDias} dia(s)</b> até <b>${fmt(c.urgData)}</b> (${c.urgFonte}). Prazo igual ou inferior a ${URG_CRIT} dias: <b>tramitação em regime de máxima prioridade</b>.</div></div>`;
+  } else if(c.urg==='alto'){
+    verdict=`<div class="verdict urgent"><div class="vstatus"><span class="dot" style="background:var(--red)"></span>URGENTE — RISCO DE PRESCRIÇÃO</div><div class="vsub">Pretensão ${c.tipo} <b>ainda não prescrita</b>, mas restam <b>${c.urgDias} dia(s)</b> (&le; ${URG_RED}) até <b>${fmt(c.urgData)}</b> (${c.urgFonte}). Considerando o tempo de tramitação no TCE, <b>priorize a instrução e o encaminhamento</b>.</div></div>`;
+  } else {
+    verdict=`<div class="verdict ok"><div class="vstatus"><span class="dot" style="background:var(--green)"></span>NÃO PRESCRITA</div><div class="vsub">Consumação prevista para <b>${fmt(c.govDate)}</b> — faltam ${c.dias} dia(s) na data da análise${(c.urgFonte&&c.urgFonte!=='consumação da pretensão')?` (limite mais próximo: <b>${fmt(c.urgData)}</b>, ${c.urgFonte}, em ${c.urgDias} dia(s))`:''}.</div></div>`;
+  }
+
+  // memória
+  let tl='';
+  const segsHtml=(eng,titulo)=>{
+    if(!eng) return '';
+    let h=`<h4>${titulo}</h4><ul class="timeline">`;
+    eng.segs.forEach((s,idx)=>{
+      const cls = idx===0?'term':(s.final?'end':'');
+      let txt=`Início da contagem em <b>${fmt(s.start)}</b> (prazo de ${s.years} ano(s))`;
+      if(s.consBefore) txt+=` — prescrição consumada em <b>${fmt(s.deadline)}</b> <i>antes</i> da interrupção (marco ineficaz).`;
+      else if(s.ongoing) txt+=` — interrompida por suspensão em curso desde ${fmt(s.since)}.`;
+      else if(s.intAt) txt+=` &rarr; consumaria em ${fmt(s.deadline)}; <b>interrompido</b> em <b>${fmt(s.intAt)}</b>, reiniciando.`;
+      else txt+=` &rarr; <b>consumação em ${fmt(s.deadline)}</b>${s.added?` (incluídos ${s.added} dia(s) de suspensão)`:''}.`;
+      h+=`<li class="${cls}">${txt}</li>`;
+    });
+    return h+'</ul>';
+  };
+
+  let memo=`<div class="memo">`;
+  memo+=`<div class="kv"><span class="k">Espécie</span><span class="v">${c.tipo[0].toUpperCase()+c.tipo.slice(1)}</span></div>`;
+  const regLabel = c.regimeUsado==='I'?'Art. 2º, I — data do ato':(c.regimeUsado==='II'?'Art. 2º, II — data da ciência':'Art. 3º — trânsito em julgado');
+  memo+=`<div class="kv"><span class="k">Regime do termo inicial</span><span class="v">${regLabel}</span></div>`;
+  memo+=`<div class="kv"><span class="k">Termo inicial</span><span class="v">${fmt(c.termo)}</span></div>`;
+  if(c.dataAto && c.regimeUsado!=='I') memo+=`<div class="kv"><span class="k">Data do ato/fato</span><span class="v">${fmt(c.dataAto)}</span></div>`;
+  memo+=`<div class="kv"><span class="k">Prazo</span><span class="v">5 anos (art. 1º)</span></div>`;
+  memo+=`<div class="kv"><span class="k">Interrupções</span><span class="v">${c.intrs.length||'nenhuma'}</span></div>`;
+  memo+=`<div class="kv"><span class="k">Suspensões</span><span class="v">${c.susps.length||'nenhuma'}</span></div>`;
+  memo+=`<div class="kv"><span class="k">Fonte da data governante</span><span class="v">${c.govFonte}</span></div>`;
+  memo+=`<div class="kv"><span class="k">Data da análise</span><span class="v">${fmt(c.analise)}</span></div>`;
+
+  memo+=segsHtml(c.geral, c.atoAntigo?'Contagem do regime anterior: ciência (art. 2º, II)':'Contagem principal (arts. 1º a 6º)');
+  if(c.transAplica) memo+=segsHtml(c.trans,'Regra de transição (art. 8º): a partir de 18/07/2024');
+
+  if(c.transAplica){
+    memo+=`<div class="flag"><span>&#9888;</span><div><b>Regra de transição aplicada (art. 8º, ${c.inciso8}).</b> Ato anterior a 18/07/2021 cujo prazo NÃO se consumou até 18/07/2024 pelo regime anterior: a prescrição opera em 2 anos a contar de 18/07/2024, observados os marcos posteriores. Reinício após marco adotado em ${TRANS_REST} ano(s), conforme o voto condutor do Acórdão 85450/2024 (a OT SGE 1/2026 é silente no ponto).</div></div>`;
+  }
+  if(c.transAplica && c.criterioDiverge){
+    memo+=`<div class="flag"><span>&#9888;</span><div><b>Critérios de transição divergentes.</b> Critério adotado: <b>${c.criterio==='teleologico'?'interpretação teleológica do voto revisor':'voto vencedor'}</b>, com consumação em ${c.govDate?fmt(c.govDate):'—'}; pelo outro critério, consumação em ${c.altDate?fmt(c.altDate):'—'}. A escolha deve constar da fundamentação da instrução.</div></div>`;
+  }
+  if(c.consumadaRegimeAnterior){
+    memo+=`<div class="flag"><span>&#9888;</span><div><b>Consumação sob o regime anterior.</b> A contagem da ciência consumou-se até 18/07/2024: impõe-se o reconhecimento pelos critérios do regime anterior (art. 8º, I, c/c baliza VI do Acórdão 85450/2024).</div></div>`;
+  }
+
+  if(c.status==='nao' && c.urgDias!==null){
+    const urgCor = c.urg==='normal' ? 'var(--green)' : 'var(--red)';
+    const urgTag = c.urg==='critico' ? ' — ALERTA CRÍTICO (&le; '+URG_CRIT+' dias)' : (c.urg==='alto' ? ' — URGENTE (&le; '+URG_RED+' dias)' : '');
+    memo+=`<div class="kv"><span class="k">Dias restantes (limite mais próximo)</span><span class="v" style="color:${urgCor}">${c.urgDias} dia(s) — ${fmt(c.urgData)} (${c.urgFonte})${urgTag}</span></div>`;
+  }
+  if(c.interc){
+    memo+=`<h4>Prescrição intercorrente — art. 7º</h4>`;
+    memo+=`<div class="kv"><span class="k">Último ato de impulso/instrução</span><span class="v">${fmt(c.interc.ultimo)}</span></div>`;
+    memo+=`<div class="kv"><span class="k">Prazo aplicável</span><span class="v">${c.interc.ultimo>=INTERC_CHG?'3 anos (art. 7º, II)':'min(último ato + 5 anos; 18/09/2027)'}</span></div>`;
+    if(c.interc.diasSusp) memo+=`<div class="kv"><span class="k">Suspensões excluídas (§ 2º)</span><span class="v">${c.interc.diasSusp} dia(s)</span></div>`;
+    memo+=`<div class="kv"><span class="k">Limite intercorrente</span><span class="v">${c.interc.suspensa?('suspenso desde '+fmt(c.interc.susSince)):fmt(c.interc.deadline)}</span></div>`;
+    memo+=`<div class="flag"><span>&#9888;</span><div>A intercorrente é interrompida por <b>atos de efetivo impulso ou instrução do processo</b> (Corpo Instrutivo, MPE ou Corpo Deliberativo); atos de mero expediente não a interrompem (art. 7º, § 1º). Confirme que ${fmt(c.interc.ultimo)} é o último ato dessa natureza.</div></div>`;
+  }
+
+  memo+=`</div>`;
+
+  area.innerHTML = verdict + memo + buildCertWrap(c);
+}
+
+/* =================== Certidão =================== */
+function buildCertWrap(c){
+  return `<div id="certWrap">
+    <div class="cert-actions no-print">
+      <button onclick="window.print()">&#128424; Imprimir / PDF</button>
+      <button onclick="copiarCert()">&#128203; Copiar texto</button>
+    </div>
+    ${buildCertidao(c)}
+  </div>`;
+}
+
+function buildCertidao(c){
+  const num=document.getElementById('numProc').value||'—';
+  const inter=document.getElementById('interessado').value;
+  const obj=document.getElementById('objeto').value;
+  const hip=(c.hipText||'').replace(/—/g,'–');
+
+  let veredito, vclass;
+  if(c.status==='prescrita'){ vclass='bad'; veredito=`CONSTATA-SE A PRESCRIÇÃO DA PRETENSÃO ${c.tipo.toUpperCase()}, consumada em ${fmt(c.govDate)}.`; }
+  else if(c.status==='prescrita-interc'){ vclass='bad'; veredito=`CONSTATA-SE A PRESCRIÇÃO INTERCORRENTE, consumada em ${fmt(c.interc.deadline)} (art. 7º).`; }
+  else if(c.status==='suspensa'){ vclass='warn'; veredito=`O PRAZO PRESCRICIONAL ENCONTRA-SE SUSPENSO desde ${fmt(c.since)} (art. 6º), não fluindo a contagem.`; }
+  else if(c.urg==='critico'){ vclass='bad'; veredito=`NÃO SE OPEROU A PRESCRIÇÃO ATÉ A PRESENTE DATA, PORÉM RESTAM APENAS ${c.urgDias} DIA(S) até ${fmt(c.urgData)} (${c.urgFonte}) — ALERTA CRÍTICO: TRAMITAÇÃO EM REGIME DE MÁXIMA PRIORIDADE.`; }
+  else if(c.urg==='alto'){ vclass='bad'; veredito=`NÃO SE OPEROU A PRESCRIÇÃO ATÉ A PRESENTE DATA, PORÉM RESTAM ${c.urgDias} DIA(S) (igual ou inferior a ${URG_RED}) até ${fmt(c.urgData)} — RECOMENDA-SE TRAMITAÇÃO PRIORITÁRIA.`; }
+  else { vclass='ok'; veredito=`NÃO SE OPEROU A PRESCRIÇÃO ATÉ A PRESENTE DATA; a consumação está prevista para ${fmt(c.govDate)}.`; }
+
+  let n=0; const li=t=>`<li><b>${++n}.</b> ${t}</li>`;
+  let itens='';
+  itens+=li(`Espécie: pretensão <b>${c.tipo}</b> do TCE-RJ, prazo de 5 (cinco) anos (art. 1º).`);
+  itens+=li(`Termo inicial: <b>${fmt(c.termo)}</b> — ${hip}.`);
+  itens+=li(`Marcos interruptivos: ${c.intrs.length? c.intrs.map(i=>`${fmt(i.data)} (${i.desc.split('—')[0].trim()})`).join('; ') : 'não há.'}`);
+  itens+=li(`Suspensões: ${c.susps.length? c.susps.map(s=>`${fmt(s.ini)} a ${s.fim?fmt(s.fim):'em curso'} (${s.desc.split('—')[0].trim()})`).join('; ') : 'não há.'}`);
+  if(c.transAplica) itens+=li(`Regra de transição: aplicável o <b>art. 8º, ${c.inciso8}</b> (ato anterior a 18/07/2021, sem consumação até 18/07/2024 pelo regime anterior), com prazo bienal a contar de 18/07/2024, observados os marcos.${c.criterioDiverge?(c.criterio==='teleologico'?' Adotada a interpretação teleológica do voto revisor do Acórdão TCE-RJ nº 85450/2024.':' Adotado o critério do voto condutor do Acórdão TCE-RJ nº 85450/2024.'):''}`);
+  if(c.consumadaRegimeAnterior) itens+=li(`Consumação sob o <b>regime anterior</b>: a contagem da ciência consumou-se até 18/07/2024, impondo-se o reconhecimento pelos critérios então vigentes (art. 8º, I, c/c baliza VI do Acórdão TCE-RJ 85450/2024).`);
+  itens+=li(`Data de consumação apurada: <b>${c.govDate?fmt(c.govDate):'— (prazo suspenso)'}</b> (${c.govFonte}).`);
+  if(c.interc) itens+=li(`Prescrição intercorrente (art. 7º): limite em <b>${fmt(c.interc.deadline)}</b>, contado do último ato de efetivo impulso ou instrução de ${fmt(c.interc.ultimo)}${c.interc.diasSusp?`, excluídos ${c.interc.diasSusp} dia(s) de suspensão (§ 2º)`:''}.`);
+
+  return `<div id="certidao">
+    <svg class="cert-seal" viewBox="0 0 77 39" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="TCE-RJ">
+      <rect x="0" y="0" width="41" height="4" fill="#0d2548"/><rect x="41" y="1" width="1" height="3" fill="#0d2548"/><rect x="16" y="4" width="3" height="35" fill="#0d2548"/><rect x="0" y="7" width="15" height="4" fill="#008dc6"/><rect x="15" y="7" width="1" height="1" fill="#0d2548"/><rect x="23" y="7" width="18" height="4" fill="#008dc6"/><rect x="15" y="8" width="1" height="3" fill="#008dc6"/><rect x="22" y="8" width="1" height="30" fill="#008dc6"/><rect x="41" y="8" width="1" height="3" fill="#008dc6"/><rect x="23" y="11" width="3" height="28" fill="#008dc6"/><rect x="0" y="14" width="15" height="4" fill="#74bb41"/><rect x="15" y="14" width="1" height="1" fill="#0d2548"/><rect x="29" y="14" width="12" height="4" fill="#74bb41"/><rect x="45" y="14" width="8" height="3" fill="#74bb41"/><rect x="64" y="14" width="3" height="15" fill="#74bb41"/><rect x="15" y="15" width="1" height="3" fill="#74bb41"/><rect x="41" y="15" width="1" height="2" fill="#74bb41"/><rect x="53" y="15" width="2" height="3" fill="#74bb41"/><rect x="55" y="16" width="1" height="7" fill="#74bb41"/><rect x="45" y="17" width="3" height="15" fill="#74bb41"/><rect x="56" y="17" width="1" height="5" fill="#74bb41"/><rect x="29" y="18" width="4" height="13" fill="#74bb41"/><rect x="54" y="18" width="1" height="6" fill="#74bb41"/><rect x="36" y="21" width="5" height="4" fill="#74bb41"/><rect x="53" y="21" width="1" height="9" fill="#74bb41"/><rect x="41" y="22" width="1" height="2" fill="#74bb41"/><rect x="48" y="22" width="1" height="3" fill="#74bb41"/><rect x="51" y="22" width="2" height="5" fill="#74bb41"/><rect x="49" y="23" width="2" height="2" fill="#74bb41"/><rect x="54" y="26" width="1" height="5" fill="#74bb41"/><rect x="52" y="27" width="1" height="1" fill="#74bb41"/><rect x="55" y="27" width="1" height="5" fill="#74bb41"/><rect x="33" y="28" width="8" height="4" fill="#74bb41"/><rect x="63" y="28" width="1" height="4" fill="#74bb41"/><rect x="41" y="29" width="1" height="2" fill="#74bb41"/><rect x="56" y="29" width="1" height="3" fill="#74bb41"/><rect x="59" y="29" width="4" height="3" fill="#74bb41"/><rect x="64" y="29" width="2" height="2" fill="#74bb41"/><rect x="57" y="30" width="1" height="2" fill="#74bb41"/><rect x="30" y="31" width="3" height="1" fill="#74bb41"/><rect x="26" y="35" width="16" height="3" fill="#008dc6"/><rect x="26" y="38" width="15" height="1" fill="#008dc6"/>
+    </svg>
+    <div class="org">Tribunal de Contas do Estado do Rio de Janeiro<br>Secretaria-Geral de Controle Externo</div>
+    <h3>CERTIDÃO DE CÁLCULO DE PRESCRIÇÃO</h3>
+    <div class="cert-num">Processo nº ${num}</div>
+    <p>Certifico, para fins de instrução processual, que, na data de <b>${fmt(c.analise)}</b>, procedida a aferição da prescrição da pretensão <b>${c.tipo}</b> do TCE-RJ${inter?`, relativa a <b>${inter}</b>`:''}${obj?`, quanto a ${obj},`:','} à luz da Orientação Técnica SGE nº 1/2026 e dos critérios do art. 5º-A da LOTCERJ, apurou-se:</p>
+    <ul class="cert-list">${itens}</ul>
+    <div class="verdict-line ${vclass}">${veredito}</div>
+    <p class="fund">Fundamentos: Orientação Técnica SGE nº 1, de 14/07/2026; art. 5º-A da Lei Complementar Estadual nº 63/1990, incluído pela LC Estadual nº 220/2024; Acórdão TCE-RJ nº 85450/2024; art. 2º-A da Lei Federal nº 9.873/1999. Cálculo realizado conforme arts. 1º a 8º da OT.</p>
+    ${c.critTexto?`<p class="fund"><b>Critério da transição:</b> ${c.critTexto}</p>`:''}
+    <div class="sign">
+      <div class="loc">Rio de Janeiro, ${fmt(c.analise)}.</div>
+      <div class="rule"></div>
+      <div>Servidor(a) responsável pela instrução</div>
+      <div class="role">Secretaria-Geral de Controle Externo</div>
+    </div>
+    <div class="disc">Documento de apoio gerado por ferramenta de cálculo. Não constitui decisão e está sujeito à confirmação pela autoridade competente.</div>
+  </div>`;
+}
+
+function copiarCert(){
+  const el=document.getElementById('certidao');
+  const txt=el.innerText.replace(/\n{3,}/g,'\n\n');
+  navigator.clipboard.writeText(txt).then(()=>{
+    const b=event.target; const o=b.textContent; b.textContent='✓ Copiado'; setTimeout(()=>b.textContent=o,1600);
+  });
+}
+
+/* =================== Reset / init =================== */
+function limpar(){
+  document.querySelectorAll('input[type=text],input[type=date]').forEach(i=>i.value='');
+  document.querySelector('input[name=tipo][value=punitiva]').checked=true;
+  document.querySelector('input[name=regime][value=auto]').checked=true;
+  document.querySelector('input[name=criterioTrans][value=vencedor]').checked=true;
+  fillHipotese();
+  document.getElementById('intrList').innerHTML='';
+  document.getElementById('suspList').innerHTML='';
+  syncEmpty(); setHoje(); updateRegime();
+  document.getElementById('resultArea').innerHTML='<div class="placeholder">Preencha os parâmetros e clique em <b>Calcular</b> para gerar a memória de cálculo e a certidão de prescrição.</div>';
+}
+function setHoje(){
+  const t=new Date(); const s=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+  document.getElementById('dataAnalise').value=s;
+}
+fillHipotese(); syncEmpty(); setHoje(); updateRegime();
+
+/* =================== Integração com o agente MIA =================== */
+const MIA_INTR_MAP = {art4_I:0, art4_II_a:1, art4_II_b:2, art4_III:3, art4_IV:4, art4_p3:5, art5_exec:6};
+const MIA_SUSP_MAP = {art6_I:0, art6_II:1};
+const MIA_ESPECIE  = {punitiva:'punitiva', 'ressarcitoria':'ressarcitória', 'ressarcitória':'ressarcitória',
+                      'executoria':'executória', 'executória':'executória'};
+
+// Aceita a RESPOSTA INTEIRA do agente: localiza os blocos cercados (```json ... ```).
+// Um bloco: importa. Vários (recortes): orienta a colar um por vez. Sem cercas: 1º "{" ao último "}".
+function miaExtrairJSON(txt){
+  const cercas = [...txt.matchAll(/```json([\s\S]*?)```/g)].map(m=>m[1].trim());
+  if(cercas.length > 1){
+    throw new Error('Foram encontrados '+cercas.length+' blocos de integração (recortes) no texto colado. '
+      +'A calculadora processa um cenário por vez: cole UM recorte de cada vez (copie apenas o quadro do recorte desejado).');
+  }
+  const t = (cercas.length===1 ? cercas[0] : txt.replace(/```json|```/g,'')).trim();
+  const a = t.indexOf('{'), b = t.lastIndexOf('}');
+  if(a<0 || b<0 || b<=a) throw new Error('Nenhum bloco de integração foi encontrado no texto colado. Copie a resposta do agente (ou o quadro do recorte) e cole aqui.');
+  return JSON.parse(t.slice(a, b+1));
+}
+
+function miaMsg(html, ok){
+  const el=document.getElementById('miaStatus');
+  el.innerHTML = `<div class="regime-badge ${ok?'i':'wait'}" style="${ok?'':'color:var(--red,#b00020);'}">${html}</div>`;
+}
+
+function importarMIA(fromHash){
+  try{
+    const src = fromHash || document.getElementById('miaJson').value;
+    const f = (typeof src==='string') ? miaExtrairJSON(src) : src;
+
+    // Espécie
+    const esp = MIA_ESPECIE[(f.especie||'').toLowerCase()];
+    if(!esp) throw new Error('Campo "especie" ausente ou inválido (punitiva | ressarcitoria | executoria).');
+    document.querySelector(`input[name=tipo][value=${esp}]`).checked = true;
+    fillHipotese();
+
+    // Identificação
+    document.getElementById('numProc').value     = f.processo    || '';
+    document.getElementById('interessado').value = f.interessado || '';
+    document.getElementById('objeto').value      = f.objeto      || '';
+
+    // Datas do termo inicial
+    document.getElementById('dataAto').value      = f.data_ato      || '';
+    document.getElementById('dataAutuacao').value = f.data_autuacao || '';
+    document.getElementById('dataCiencia').value  = f.data_ciencia  || '';
+    document.getElementById('dataTransito').value = f.data_transito || '';
+    if(f.hipotese_ciencia) document.getElementById('hipotese').value = f.hipotese_ciencia;
+
+    // Regime (padrão: automático)
+    const reg = ['I','II'].includes(f.regime) ? f.regime : 'auto';
+    document.querySelector(`input[name=regime][value=${reg}]`).checked = true;
+    const crit = (f.criterio_transicao==='teleologico') ? 'teleologico' : 'vencedor';
+    document.querySelector(`input[name=criterioTrans][value=${crit}]`).checked = true;
+
+    // Interrupções e suspensões (limpa e repovoa)
+    document.querySelectorAll('#intrList .dyn-row').forEach(e=>e.remove());
+    document.querySelectorAll('#suspList .dyn-row').forEach(e=>e.remove());
+    (f.interrupcoes||[]).forEach(i=>{ if(i.data) addIntr(i.data, MIA_INTR_MAP[i.tipo] ?? 0); });
+    (f.suspensoes||[]).forEach(s=>{ if(s.inicio) addSusp(s.inicio, s.fim||'', MIA_SUSP_MAP[s.tipo] ?? 0); });
+    syncEmpty();
+
+    // Intercorrente e data da análise
+    const ua = f.ultimo_ato_impulso || f.ultimo_ato_meritorio || {};
+    document.getElementById('ultimoAto').value = (typeof ua==='object' ? ua.data : ua) || '';
+    let avisoData='';
+    if(f.data_analise){
+      document.getElementById('dataAnalise').value = f.data_analise;
+      const hj=new Date(); hj.setHours(0,0,0,0);
+      const da=parseD(f.data_analise);
+      if(da && daysBetween(hj,da)!==0){
+        avisoData = ` <b>Atenção:</b> a ficha trouxe data da análise <b>${fmt(da)}</b>, diferente de hoje (${fmt(hj)}). Corrija o campo, salvo se a simulação nessa data foi pedida de propósito.`;
+      }
+    } else setHoje();
+
+    // Fontes nos autos e pendências (rastreabilidade)
+    window._miaFicha = {
+      fontes: [
+        ...(f.interrupcoes||[]).filter(i=>i.data).map(i=>({rot:`Interrupção ${fmt(parseD(i.data))} (${(INTR_OPTS[MIA_INTR_MAP[i.tipo] ?? 0]||'').split('—')[0].trim()})`, fonte:i.fonte_autos||''})),
+        ...(f.suspensoes||[]).filter(s=>s.inicio).map(s=>({rot:`Suspensão ${fmt(parseD(s.inicio))} a ${s.fim?fmt(parseD(s.fim)):'em curso'}`, fonte:s.fonte_autos||''})),
+        ...((typeof ua==='object' && ua.data) ? [{rot:`Último ato de impulso/instrução ${fmt(parseD(ua.data))}`, fonte:ua.fonte_autos||''}] : []),
+        ...(f.termo_inicial_fonte ? [{rot:'Termo inicial', fonte:f.termo_inicial_fonte}] : []),
+      ],
+      pendencias: f.pendencias || [],
+    };
+
+    updateRegime();
+
+    const nInt=(f.interrupcoes||[]).length, nSus=(f.suspensoes||[]).length;
+    const semFonte = window._miaFicha.fontes.filter(x=>!x.fonte).length;
+    miaMsg(`Ficha importada: <b>${esp}</b>, ${nInt} interrupção(ões), ${nSus} suspensão(ões).`
+      + avisoData
+      + (semFonte? ` <b>Atenção:</b> ${semFonte} marco(s) sem fonte nos autos — confira antes de calcular.` : ' Todas as fontes nos autos informadas.')
+      + (f.denuncia_criminal? '<br><b>ATENÇÃO:</b> denúncia criminal recebida sobre os mesmos fatos: a pretensão PUNITIVA rege-se pelo prazo penal (art. 1º, parágrafo único); o cálculo abaixo não se aplica a ela.' : '')
+      + (window._miaFicha.pendencias.length? `<br><b>Pendências do agente:</b> ${window._miaFicha.pendencias.join('; ')}` : '')
+      + '<br>Confira os campos contra os autos. Pontos em deliberação podem ser ajustados diretamente no formulário (incluir/retirar marco, corrigir data) e recalculados, aproveitando o restante do preenchimento.', true);
+
+    if(document.getElementById('miaAutoCalc').checked) calcular();
+  }catch(e){
+    miaMsg('Falha na importação: '+e.message, false);
+  }
+}
+
+// A certidão passa a exibir as fontes nos autos importadas do MIA.
+const _buildCertidaoOrig = buildCertidao;
+buildCertidao = function(c){
+  let html = _buildCertidaoOrig(c);
+  if(window._miaFicha && window._miaFicha.fontes.length){
+    const linhas = window._miaFicha.fontes
+      .map(x=>`<li>${x.rot}: ${x.fonte ? x.fonte : '<b>fonte não informada — conferir nos autos</b>'}</li>`).join('');
+    const bloco = `<div class="mia-fontes" style="font-size:.85em;margin-top:10px;">
+      <b>Fontes nos autos dos marcos considerados</b> (extração assistida pelo agente MARCO/MIA, conferida pelo servidor responsável):
+      <ul style="margin:4px 0 0 18px;">${linhas}</ul></div>`;
+    html = html.replace('<div class="disc">', bloco + '<div class="disc">');
+  }
+  return html;
+};
+
+// Autoload por link: Calculadora.html#mia=<base64url do JSON da ficha>
+(function(){
+  const h = location.hash;
+  if(h && h.startsWith('#mia=')){
+    try{
+      const b64 = h.slice(5).replace(/-/g,'+').replace(/_/g,'/');
+      const json = decodeURIComponent(escape(atob(b64)));
+      document.getElementById('miaDetails').open = true;
+      document.getElementById('miaJson').value = json;
+      importarMIA(json);
+    }catch(e){ miaMsg('Falha ao carregar a ficha do link: '+e.message, false); }
+  }
+})();
+
+</script>
+</body>
+</html>
