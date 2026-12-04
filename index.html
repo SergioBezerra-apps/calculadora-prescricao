@@ -297,10 +297,10 @@
     </svg>
     <div>
       <h1>Calculadora de Prescrição</h1>
-      <div class="sub">Secretaria-Geral de Controle Externo</div>
+      <div class="sub">Secretaria-Geral de Controle Externo &middot; v1.5 (Acórdão 036977/2026)</div>
     </div>
     <div class="ref">
-      <b>Base normativa:</b> Orientação Técnica SGE nº 1/2026;<br>art. 5º-A da LOTCERJ (LC Est. 220/2024);<br>Acórdão TCE-RJ 85450/2024;<br>art. 2º-A da Lei Fed. 9.873/1999.
+      <b>Base normativa:</b> art. 5º-A da LOTCERJ (LC Est. 220/2024);<br>Acórdão TCE-RJ 036977/2026-PLEN (diretrizes I a IX);<br>Orientação Técnica SGE nº 1/2026, no que compatível;<br>art. 2º-A da Lei Fed. 9.873/1999.
     </div>
   </header>
 
@@ -355,7 +355,7 @@
 
           <div class="row2">
             <label class="fld"><span class="lab">Data do ato / cessação
-              <span class="help"><button type="button" class="help-btn" onclick="event.preventDefault();event.stopPropagation();toggleHelp(this)" aria-label="Ajuda">?</button><span class="help-pop">Na infração <b>permanente ou continuada</b>, use a data em que cessou. Esta data define o regime do art. 2º e a incidência da transição do art. 8º (atos anteriores a 18/07/2021).</span></span>
+              <span class="help"><button type="button" class="help-btn" onclick="event.preventDefault();event.stopPropagation();toggleHelp(this)" aria-label="Ajuda">?</button><span class="help-pop">Na infração <b>permanente ou continuada</b>, use a data em que cessou. Esta data define o regime do art. 2º e a incidência da regra de transição (atos anteriores a 18/07/2021).</span></span>
               </span>
               <input type="date" id="dataAto" oninput="updateRegime()"></label>
             <label class="fld" id="autuacaoFld"><span class="lab">Data de autuação do processo
@@ -374,13 +374,6 @@
             <label><input type="radio" name="regime" value="II" onchange="updateRegime()"><span>Inciso II &middot; ciência</span></label>
           </div>
           <div id="regimeBadge" class="regime-badge wait">Informe a data do ato e/ou de autuação para detectar o regime (art. 2º).</div>
-
-          <label class="fld" id="critFld" style="margin-top:14px;"><span class="lab">Critério da regra de transição <span class="hint">(art. 8º; só para atos anteriores a 18/07/2021)</span></span></label>
-          <div class="seg" id="critSeg" style="margin-bottom:6px;">
-            <label><input type="radio" name="criterioTrans" value="vencedor" checked><span>Voto vencedor</span></label>
-            <label><input type="radio" name="criterioTrans" value="teleologico"><span>Teleológico (voto revisor)</span></label>
-          </div>
-          <div style="font-size:.8em;color:#555;margin-bottom:10px;">Voto vencedor (Acórdão 85450/2024): o regime anterior só prevalece se consumado até 18/07/2024. Teleológico (voto revisor, item V, admitido pela SGE): prevalece a data mais precoce entre a contagem do regime anterior e a da transição.</div>
 
           <!-- Inciso II: regime anterior, termo na ciência -->
           <div id="cienciaWrap" style="display:none;margin-top:14px;">
@@ -421,7 +414,7 @@
         <div class="block">
           <div class="block-head"><span class="n">5</span> Prescrição intercorrente &amp; data da análise</div>
           <label class="fld"><span class="lab">Último ato de efetivo impulso ou instrução <span class="hint">(art. 7º — opcional)</span>
-            <span class="help"><button type="button" class="help-btn" onclick="event.preventDefault();event.stopPropagation();toggleHelp(this)" aria-label="Ajuda">?</button><span class="help-pop">Conta o <b>último ato de efetivo impulso ou instrução do processo</b>, oriundo do Corpo Instrutivo, do MPE ou do Corpo Deliberativo (art. 7º, § 1º). Atos de mero expediente <b>não</b> interrompem a intercorrente. Prazo: 5 anos até 18/09/2024; 3 anos após (art. 7º, I e II). Períodos de suspensão do art. 6º não se computam (§ 2º).</span></span>
+            <span class="help"><button type="button" class="help-btn" onclick="event.preventDefault();event.stopPropagation();toggleHelp(this)" aria-label="Ajuda">?</button><span class="help-pop">Conta o <b>último ato de efetivo impulso ou instrução do processo</b>, oriundo do Corpo Instrutivo, do MPE ou do Corpo Deliberativo (art. 7º, § 1º). Atos de mero expediente <b>não</b> interrompem a intercorrente. Prazo (diretriz VIII do Acórdão 036977/2026): paralisação iniciada a partir de 18/07/2024, 3 anos; iniciada antes, o que ocorrer primeiro entre o último ato + 5 anos e 18/07/2027. Períodos de suspensão do art. 6º não se computam (art. 7º, § 2º).</span></span>
             </span>
             <input type="date" id="ultimoAto"></label>
           <label class="fld"><span class="lab">Data da análise / da certidão</span>
@@ -503,20 +496,20 @@
     </details>
 
     <details>
-      <summary>Prescrição intercorrente (art. 7º) e regra de transição (art. 8º)</summary>
+      <summary>Prescrição intercorrente e regra de transição (Acórdão 036977/2026)</summary>
       <div class="gloss-body">
         <dl>
           <dt>Intercorrente (art. 7º)</dt>
-          <dd>Ocorre se a <b>tramitação ficar paralisada</b> por mais de 5 anos (até 18/09/2024) ou 3 anos (após). Interrompe-se por <b>atos de efetivo impulso ou instrução do processo</b> (Corpo Instrutivo, MPE ou Corpo Deliberativo); atos de mero expediente não a interrompem (art. 7º, § 1º). Os períodos de suspensão do art. 6º não se computam (§ 2º).</dd>
-          <dt>Transição (art. 8º)</dt>
-          <dd>Para atos <b>anteriores a 18/07/2021</b> cujo prazo <b>não se consumou</b> pelos critérios do regime anterior (ciência do art. 2º, II + marcos do Cap. II), a prescrição opera em <b>2 anos a partir de 18/07/2024</b>, observados os marcos: inciso I para processos autuados até 18/07/2024, inciso II para os autuados depois, com o mesmo efeito. Consumada até 18/07/2024, impõe-se o reconhecimento pelo regime anterior (Acórdão 85450/2024, baliza VI).</dd>
+          <dd>Ocorre se a <b>tramitação ficar paralisada</b> por 3 anos, nas paralisações iniciadas a partir de 18/07/2024; nas iniciadas antes, na data que ocorrer primeiro entre o último ato + 5 anos e 18/07/2027 (diretriz VIII). Interrompe-se por <b>atos de efetivo impulso ou instrução do processo</b> (Corpo Instrutivo, MPE ou Corpo Deliberativo); atos de mero expediente não a interrompem (art. 7º, § 1º). Os períodos de suspensão do art. 6º não se computam (§ 2º).</dd>
+          <dt>Transição (art. 5º-A, § 4º)</dt>
+          <dd>Para atos <b>anteriores a 18/07/2021</b>: (1) consumada a contagem do regime anterior (ciência + marcos) até 18/07/2024, reconhece-se a prescrição (diretriz II); (2) sem nenhum marco interruptivo válido, a prescrição opera em <b>18/07/2026</b> (diretriz VI); (3) havendo marco válido, <b>anterior ou posterior</b> a 18/07/2024, contam-se <b>5 anos de cada marco</b>, sem renovar o biênio (diretriz VII). O marco só é eficaz se anterior ao termo vigente.</dd>
         </dl>
       </div>
     </details>
   </section>
 
   <p class="footnote">
-    <b>Sobre a metodologia.</b> O prazo é de 5 anos (art. 1º). As <b>interrupções</b> zeram a contagem, reiniciando-a da data do marco; verifica-se, entre marcos, se a prescrição já se consumara. As <b>suspensões</b> não zeram, apenas deslocam o termo final pelo número de dias suspensos. Para atos anteriores a 18/07/2021 aplica-se o <b>art. 8º</b> (inciso I para processos autuados até 18/07/2024; inciso II para os autuados depois, com o mesmo efeito): consumada a contagem do regime anterior (ciência mais antiga + marcos do Cap. II) até 18/07/2024, reconhece-se a prescrição pelo regime anterior (baliza VI do Acórdão 85450/2024); não consumada, a prescrição opera em <b>2 anos a contar de 18/07/2024</b>, observados os marcos posteriores (reinício bienal por marco, conforme o voto condutor; a OT é silente). Por opção do informante, admite-se a interpretação teleológica do voto revisor do Acórdão 85450/2024, pela qual prevalece a data mais precoce entre a contagem do regime anterior e a da transição. A <b>prescrição intercorrente</b> (art. 7º) é aferida pelo intervalo desde o último ato de efetivo <b>impulso ou instrução</b> (5 anos até 18/09/2024; 3 anos após), excluídos os períodos de suspensão do art. 6º (§ 2º). A ferramenta processa <b>um cenário por execução</b>, de modo que conjuntos de atos ou responsáveis com termos ou marcos distintos são calculados em recortes separados. Esta é uma ferramenta de <b>apoio</b>, não substituindo a análise jurídica da autoridade competente e demandando revisão das hipóteses adotadas e da contagem dies a quo conforme o caso concreto.
+    <b>Sobre a metodologia.</b> O prazo é de 5 anos (art. 1º). As <b>interrupções</b> zeram a contagem, reiniciando-a da data do marco; verifica-se, entre marcos, se a prescrição já se consumara. As <b>suspensões</b> não zeram, apenas deslocam o termo final pelo número de dias suspensos. Para atos anteriores a 18/07/2021 aplica-se a <b>regra de transição</b> segundo as diretrizes do Acórdão TCE-RJ nº 036977/2026-PLEN: consumada a contagem do regime anterior (ciência mais antiga + marcos) até 18/07/2024, reconhece-se a prescrição (diretriz II); sem marco interruptivo válido, a prescrição opera em <b>18/07/2026</b> (diretriz VI); havendo marco válido, anterior ou posterior a 18/07/2024, conta-se o prazo de <b>5 anos a partir de cada marco</b>, sem renovação do prazo bienal (diretriz VII). A <b>prescrição intercorrente</b> é aferida pelo intervalo desde o último ato de efetivo <b>impulso ou instrução</b>: 3 anos nas paralisações iniciadas a partir de 18/07/2024; nas anteriores, a data que ocorrer primeiro entre o último ato + 5 anos e 18/07/2027 (diretriz VIII), excluídos os períodos de suspensão do art. 6º. A ferramenta processa <b>um cenário por execução</b>, de modo que conjuntos de atos ou responsáveis com termos ou marcos distintos são calculados em recortes separados. Esta é uma ferramenta de <b>apoio</b>, não substituindo a análise jurídica da autoridade competente e demandando revisão das hipóteses adotadas e da contagem dies a quo conforme o caso concreto.
   </p>
 </div>
 
@@ -524,11 +517,11 @@
 /* =================== Constantes legais =================== */
 const LAW_START   = new Date(2024,6,18);  // 18/07/2024
 const ACT_THRESH  = new Date(2021,6,18);  // 18/07/2021
-const INTERC_CHG  = new Date(2024,8,18);  // 18/09/2024 (art. 7º, I e II da OT SGE 1/2026)
-const TRANS_REST  = 2; // reinício após marco na transição (voto condutor do Acórdão 85450/2024; a OT é silente)
+const INTERC_CHG  = new Date(2024,6,18);  // 18/07/2024 (diretriz VIII do Acórdão 036977/2026)
+const INTERC_TETO = new Date(2027,6,18);  // 18/07/2027 (diretriz VIII, ii)
 const URG_RED     = 180; // dias restantes — sinalização vermelha (tramitações demoradas no TCE)
 const URG_CRIT    = 30;  // dias restantes — alerta crítico especial
-const TRANS_BASE  = new Date(2026,6,18);  // 18/07/2026 (referência didática)
+const TRANS_BASE  = new Date(2026,6,18);  // 18/07/2026 (art. 5º-A, § 4º; diretriz VI)
 
 /* =================== Utilidades de data =================== */
 function parseD(s){ if(!s) return null; const p=s.split('-').map(Number); return new Date(p[0],p[1]-1,p[2]); }
@@ -673,11 +666,11 @@ function updateRegime(){
   } else if(reg==='I'){
     badge.className='regime-badge i';
     badge.innerHTML=`<b>Inciso I${auto?' (detectado)':''}</b> &middot; termo inicial = <b>data do ato</b>${ato?' ('+fmt(ato)+')':' — preencha a data do ato'}.`
-      + (ato&&ato<ACT_THRESH?' Ato anterior a 18/07/2021: incide o <b>art. 8º</b>. Informe também a <b>data da ciência</b> abaixo para o teste de consumação sob o regime anterior.':'');
+      + (ato&&ato<ACT_THRESH?' Ato anterior a 18/07/2021: incide a <b>regra de transição</b>. Informe também a <b>data da ciência</b> abaixo para o teste de consumação sob o regime anterior.':'');
   } else {
     badge.className='regime-badge ii';
     badge.innerHTML=`<b>Inciso II${auto?' (detectado)':''}</b> &middot; regime anterior: termo inicial = <b>data da ciência</b> pelo TCE-RJ (selecione a alínea abaixo).`
-      + ' Ato anterior a 18/07/2021: sujeito ao <b>art. 8º</b> (teste de consumação até 18/07/2024; se não consumada, transição bienal).';
+      + ' Ato anterior a 18/07/2021: sujeito à <b>regra de transição</b> (teste de consumação até 18/07/2024; se não consumada, 18/07/2026 sem marco ou 5 anos de cada marco).';
   }
 }
 document.querySelectorAll('input[name=tipo]').forEach(r=>r.addEventListener('change',()=>{fillHipotese();updateRegime();}));
@@ -743,7 +736,7 @@ function calcular(){
   const susps=collectSusp();
   const area=document.getElementById('resultArea');
 
-  // --- termo inicial conforme o regime (art. 2º) e art. 8º (incisos I e II, mesmo efeito) ---
+  // --- termo inicial conforme o regime (art. 2º) e regra de transição ---
   let termo, regimeUsado, hipText;
   const reg = (tipo==='executória') ? null : regimeEscolhido();
   const atoAntigo = (tipo!=='executória') && ((dataAto && dataAto<ACT_THRESH) || (!dataAto && reg==='II'));
@@ -754,8 +747,8 @@ function calcular(){
     if(!reg) return erro(area,'Informe a <b>data do ato</b> e/ou a <b>data de autuação</b> para definir o regime do art. 2º.');
     if(atoAntigo){
       termo=parseD(val('dataCiencia')); regimeUsado=reg;
-      hipText='Art. 2º, II c/c art. 8º: contagem do regime anterior pela ciência ('+hipDesc()+')';
-      if(!termo) return erro(area,'Ato anterior a 18/07/2021: informe a <b>data da ciência</b> (alínea MAIS ANTIGA aplicável do art. 2º, II, parágrafo único) para o teste de consumação sob o regime anterior (art. 8º).');
+      hipText='Art. 2º, II: contagem do regime anterior pela ciência ('+hipDesc()+')';
+      if(!termo) return erro(area,'Ato anterior a 18/07/2021: informe a <b>data da ciência</b> (alínea MAIS ANTIGA aplicável do art. 2º, II, parágrafo único) para o teste de consumação sob o regime anterior (diretriz II do Acórdão 036977/2026).');
     } else if(reg==='I'){
       termo=dataAto; regimeUsado='I'; hipText='Art. 2º, I: data da prática do ato irregular / cessação';
       if(!termo) return erro(area,'No regime do inciso I, o termo inicial é a <b>data do ato</b>: preencha-a.');
@@ -767,39 +760,40 @@ function calcular(){
 
   // --- contagem principal ---
   // Executória / ato a partir de 18/07/2021: contagem plena de 5 anos do termo aplicável.
-  // Ato anterior a 18/07/2021 (art. 8º): a contagem principal é a do REGIME ANTERIOR (ciência).
+  // Ato anterior a 18/07/2021 (transição): a contagem principal é a do REGIME ANTERIOR (ciência).
   const geral = runEngine(termo, intrs, susps, 5, 5);
 
-  // --- art. 8º: consumação até 18/07/2024 pelo regime anterior (baliza VI) OU transição bienal (incisos I/II) ---
-  let trans=null, transAplica=false, consumadaRegimeAnterior=false;
-  let criterioDiverge=false, altDate=null;
-  const criterio=(document.querySelector('input[name=criterioTrans]:checked')||{value:'vencedor'}).value;
+  // --- transição (art. 5º-A, § 4º; diretrizes II, VI e VII do Acórdão 036977/2026) ---
+  let trans=null, transAplica=false, consumadaRegimeAnterior=false, transModo=null;
   let govDate=null, govFonte, ongoing=false, since=null;
   if(!atoAntigo){
     govDate=geral.date; ongoing=geral.ongoing; since=geral.since;
-    govFonte = (tipo==='executória') ? 'pretensão executória (arts. 3º e 5º)'
-             : 'contagem pela data do ato (art. 2º, I)';
+    govFonte = (tipo==='executória') ? 'pretensão executória, arts. 3º e 5º'
+             : 'contagem pela data do ato, art. 2º, I';
   } else {
     consumadaRegimeAnterior = !!geral.date && !geral.ongoing && geral.date <= LAW_START;
     if(consumadaRegimeAnterior){
       govDate=geral.date; ongoing=false; since=null;
-      govFonte='regime anterior: consumação até 18/07/2024 (art. 8º, I, c/c baliza VI do Acórdão 85450/2024)';
+      govFonte='regime anterior: consumação até 18/07/2024, conforme a diretriz II do Acórdão 036977/2026';
     } else {
       transAplica=true;
-      const intrPos = intrs.filter(x=>x.data>LAW_START); // marcos após 18/07/2024
-      trans = runEngine(LAW_START, intrPos, susps, 2, TRANS_REST);
-      govDate=trans.date; ongoing=trans.ongoing; since=trans.since;
-      govFonte='transição do art. 8º, '+((parseD(val('dataAutuacao'))&&parseD(val('dataAutuacao'))>LAW_START)?'II':'I')+': 2 anos a contar de 18/07/2024, observados os marcos';
-      // Critério da transição: a contagem do regime anterior (ciência + todos os marcos) consuma antes do termo da transição?
-      const antDate=(!geral.ongoing && geral.date)?geral.date:null;
-      const trDate=(!trans.ongoing && trans.date)?trans.date:null;
-      criterioDiverge = !!antDate && (trans.ongoing || (trDate && antDate<trDate));
-      if(criterioDiverge){
-        if(criterio==='teleologico'){
-          altDate=trDate; govDate=antDate; ongoing=false; since=null;
-          govFonte='regime anterior, pela interpretação teleológica do voto revisor do Acórdão 85450/2024: consumação antes do termo da transição';
-        } else { altDate=antDate; }
+      const pre = intrs.filter(x=>x.data<=LAW_START);  // marcos anteriores à lei: valem (diretriz VI)
+      if(pre.length){
+        trans = geral; transModo='marco_anterior';
+        govFonte='transição: marco anterior a 18/07/2024; 5 anos contados de cada marco válido, conforme as diretrizes VI e VII do Acórdão 036977/2026';
+      } else {
+        const intrPos = intrs.filter(x=>x.data>LAW_START);
+        trans = runEngine(LAW_START, intrPos, susps, 2, 5);
+        if(intrPos.length && !(trans.consBefore && trans.segs.length===1)){
+          transModo='marco_posterior';
+          govFonte='transição: primeiro marco até 18/07/2026; 5 anos contados de cada marco válido, conforme as diretrizes VI e VII do Acórdão 036977/2026';
+        } else {
+          transModo='sem_marco';
+          govFonte='transição: sem marco interruptivo válido, prescrição em 18/07/2026, conforme o art. 5º-A, § 4º, da LOTCERJ e a diretriz VI do Acórdão 036977/2026';
+        }
       }
+      govDate=trans.date; ongoing=trans.ongoing; since=trans.since;
+      if(trans.consBefore) govFonte+='; marco posterior ao termo vigente é ineficaz';
     }
   }
 
@@ -807,7 +801,7 @@ function calcular(){
   let interc=null;
   if(ultimoAto){
     let dl = (ultimoAto>=INTERC_CHG) ? addYears(ultimoAto,3)
-                                     : minD(addYears(ultimoAto,5), addYears(INTERC_CHG,3));
+                                     : minD(addYears(ultimoAto,5), INTERC_TETO);
     // Art. 7º, § 2º: os períodos de suspensão do art. 6º não se computam (deslocam o limite)
     let addedS=0, susOn=false, susSince=null;
     const used=susps.map(()=>false); let changed=true;
@@ -839,16 +833,9 @@ function calcular(){
     urg = (urgDias<=URG_CRIT)?'critico':((urgDias<=URG_RED)?'alto':'normal');
   }
 
-  let critTexto='';
-  if(transAplica){
-    if(!criterioDiverge) critTexto=`Os critérios do voto condutor e da interpretação teleológica do voto revisor do Acórdão TCE-RJ nº 85450/2024 conduzem à mesma data de consumação.`;
-    else if(criterio==='teleologico') critTexto=`Adotada, por opção do informante, a interpretação teleológica exposta no voto revisor do Acórdão TCE-RJ nº 85450/2024 (item V), segundo a qual a regra de transição destina-se à adaptação do controle externo ao novo regime e não amplia o prazo prescricional em desfavor do jurisdicionado, aplicando-se o regime anterior no interregno quando dele decorrer resultado benéfico, em harmonia com o art. 8º, I, da Orientação Técnica SGE nº 1/2026, que condiciona a transição à não consumação do prazo segundo os critérios do regime anterior. O entendimento prevalecente no Acórdão (voto condutor) conduziria à consumação em ${altDate?fmt(altDate):'data dependente do fim da suspensão'}.`;
-    else critTexto=`Adotado o critério do voto condutor do Acórdão TCE-RJ nº 85450/2024 (balizas V e VI): o regime anterior somente prevalece se a prescrição se consumou integralmente até 18/07/2024; não consumada nessa data, aplica-se o prazo bienal de transição, observados os marcos interruptivos. A interpretação teleológica do voto revisor conduziria à consumação em ${fmt(altDate)}.`;
-  }
-
   const dataAutuacaoCtx=parseD(val('dataAutuacao'));
   const inciso8 = (dataAutuacaoCtx && dataAutuacaoCtx>LAW_START) ? 'II' : 'I';
-  const ctx={tipo,termo,dataAto,regimeUsado,hipText,analise,intrs,susps,geral,trans,transAplica,atoAntigo,consumadaRegimeAnterior,inciso8,criterio,criterioDiverge,altDate,critTexto,govDate,govFonte,ongoing,since,interc,status,dias,urg,urgDias,urgData,urgFonte};
+  const ctx={tipo,termo,dataAto,regimeUsado,hipText,analise,intrs,susps,geral,trans,transAplica,atoAntigo,consumadaRegimeAnterior,inciso8,transModo,govDate,govFonte,ongoing,since,interc,status,dias,urg,urgDias,urgData,urgFonte};
   renderResultado(area,ctx);
   window._certCtx=ctx;
 }
@@ -901,16 +888,16 @@ function renderResultado(area,c){
   memo+=`<div class="kv"><span class="k">Data da análise</span><span class="v">${fmt(c.analise)}</span></div>`;
 
   memo+=segsHtml(c.geral, c.atoAntigo?'Contagem do regime anterior: ciência (art. 2º, II)':'Contagem principal (arts. 1º a 6º)');
-  if(c.transAplica) memo+=segsHtml(c.trans,'Regra de transição (art. 8º): a partir de 18/07/2024');
+  if(c.transAplica && c.transModo!=='marco_anterior') memo+=segsHtml(c.trans,'Regra de transição: a partir de 18/07/2024 (18/07/2026 sem marco; 5 anos de cada marco)');
 
   if(c.transAplica){
-    memo+=`<div class="flag"><span>&#9888;</span><div><b>Regra de transição aplicada (art. 8º, ${c.inciso8}).</b> Ato anterior a 18/07/2021 cujo prazo NÃO se consumou até 18/07/2024 pelo regime anterior: a prescrição opera em 2 anos a contar de 18/07/2024, observados os marcos posteriores. Reinício após marco adotado em ${TRANS_REST} ano(s), conforme o voto condutor do Acórdão 85450/2024 (a OT SGE 1/2026 é silente no ponto).</div></div>`;
-  }
-  if(c.transAplica && c.criterioDiverge){
-    memo+=`<div class="flag"><span>&#9888;</span><div><b>Critérios de transição divergentes.</b> Critério adotado: <b>${c.criterio==='teleologico'?'interpretação teleológica do voto revisor':'voto vencedor'}</b>, com consumação em ${c.govDate?fmt(c.govDate):'—'}; pelo outro critério, consumação em ${c.altDate?fmt(c.altDate):'—'}. A escolha deve constar da fundamentação da instrução.</div></div>`;
+    const tt = c.transModo==='sem_marco' ? 'Sem marco interruptivo válido: a prescrição opera em 18/07/2026 (diretriz VI).'
+             : (c.transModo==='marco_anterior' ? 'Há marco interruptivo anterior a 18/07/2024, que é considerado (diretriz VI): conta-se 5 anos de cada marco válido, sem renovar o biênio (diretriz VII). A contagem acima, da ciência, é a própria cadeia de marcos.'
+             : 'Primeiro marco interruptivo ocorrido até 18/07/2026: dele em diante, 5 anos de cada marco válido, sem renovar o biênio (diretriz VII).');
+    memo+=`<div class="flag"><span>&#9888;</span><div><b>Regra de transição aplicada (art. 5º-A, § 4º; Acórdão 036977/2026).</b> Ato anterior a 18/07/2021 cujo prazo NÃO se consumou até 18/07/2024 pelo regime anterior. ${tt}</div></div>`;
   }
   if(c.consumadaRegimeAnterior){
-    memo+=`<div class="flag"><span>&#9888;</span><div><b>Consumação sob o regime anterior.</b> A contagem da ciência consumou-se até 18/07/2024: impõe-se o reconhecimento pelos critérios do regime anterior (art. 8º, I, c/c baliza VI do Acórdão 85450/2024).</div></div>`;
+    memo+=`<div class="flag"><span>&#9888;</span><div><b>Consumação sob o regime anterior.</b> A contagem da ciência consumou-se até 18/07/2024: impõe-se o reconhecimento pelos critérios do regime anterior (diretriz II do Acórdão 036977/2026).</div></div>`;
   }
 
   if(c.status==='nao' && c.urgDias!==null){
@@ -919,9 +906,9 @@ function renderResultado(area,c){
     memo+=`<div class="kv"><span class="k">Dias restantes (limite mais próximo)</span><span class="v" style="color:${urgCor}">${c.urgDias} dia(s) — ${fmt(c.urgData)} (${c.urgFonte})${urgTag}</span></div>`;
   }
   if(c.interc){
-    memo+=`<h4>Prescrição intercorrente — art. 7º</h4>`;
+    memo+=`<h4>Prescrição intercorrente — diretriz VIII</h4>`;
     memo+=`<div class="kv"><span class="k">Último ato de impulso/instrução</span><span class="v">${fmt(c.interc.ultimo)}</span></div>`;
-    memo+=`<div class="kv"><span class="k">Prazo aplicável</span><span class="v">${c.interc.ultimo>=INTERC_CHG?'3 anos (art. 7º, II)':'min(último ato + 5 anos; 18/09/2027)'}</span></div>`;
+    memo+=`<div class="kv"><span class="k">Prazo aplicável</span><span class="v">${c.interc.ultimo>=INTERC_CHG?'3 anos (paralisação iniciada a partir de 18/07/2024)':(c.interc.deadline<=INTERC_CHG?'5 anos, consumada até 18/07/2024 (regime anterior)':'o que ocorrer primeiro: último ato + 5 anos ou 18/07/2027')}</span></div>`;
     if(c.interc.diasSusp) memo+=`<div class="kv"><span class="k">Suspensões excluídas (§ 2º)</span><span class="v">${c.interc.diasSusp} dia(s)</span></div>`;
     memo+=`<div class="kv"><span class="k">Limite intercorrente</span><span class="v">${c.interc.suspensa?('suspenso desde '+fmt(c.interc.susSince)):fmt(c.interc.deadline)}</span></div>`;
     memo+=`<div class="flag"><span>&#9888;</span><div>A intercorrente é interrompida por <b>atos de efetivo impulso ou instrução do processo</b> (Corpo Instrutivo, MPE ou Corpo Deliberativo); atos de mero expediente não a interrompem (art. 7º, § 1º). Confirme que ${fmt(c.interc.ultimo)} é o último ato dessa natureza.</div></div>`;
@@ -963,10 +950,12 @@ function buildCertidao(c){
   itens+=li(`Termo inicial: <b>${fmt(c.termo)}</b> — ${hip}.`);
   itens+=li(`Marcos interruptivos: ${c.intrs.length? c.intrs.map(i=>`${fmt(i.data)} (${i.desc.split('—')[0].trim()})`).join('; ') : 'não há.'}`);
   itens+=li(`Suspensões: ${c.susps.length? c.susps.map(s=>`${fmt(s.ini)} a ${s.fim?fmt(s.fim):'em curso'} (${s.desc.split('—')[0].trim()})`).join('; ') : 'não há.'}`);
-  if(c.transAplica) itens+=li(`Regra de transição: aplicável o <b>art. 8º, ${c.inciso8}</b> (ato anterior a 18/07/2021, sem consumação até 18/07/2024 pelo regime anterior), com prazo bienal a contar de 18/07/2024, observados os marcos.${c.criterioDiverge?(c.criterio==='teleologico'?' Adotada a interpretação teleológica do voto revisor do Acórdão TCE-RJ nº 85450/2024.':' Adotado o critério do voto condutor do Acórdão TCE-RJ nº 85450/2024.'):''}`);
-  if(c.consumadaRegimeAnterior) itens+=li(`Consumação sob o <b>regime anterior</b>: a contagem da ciência consumou-se até 18/07/2024, impondo-se o reconhecimento pelos critérios então vigentes (art. 8º, I, c/c baliza VI do Acórdão TCE-RJ 85450/2024).`);
+  if(c.transAplica) itens+=li(c.transModo==='sem_marco'
+    ? `Regra de transição (art. 5º-A, § 4º, da LOTCERJ): ato anterior a 18/07/2021, sem consumação até 18/07/2024 pelo regime anterior e sem causa interruptiva válida, operando-se a prescrição em 18/07/2026 (diretriz VI do ${'Acórdão TCE-RJ nº 036977/2026-PLEN'}).`
+    : `Regra de transição (art. 5º-A, § 4º, da LOTCERJ): ato anterior a 18/07/2021, sem consumação até 18/07/2024 pelo regime anterior; havendo causa interruptiva válida, conta-se o prazo de 5 (cinco) anos a partir de cada marco, ocorrido antes ou depois de 18/07/2024, sem renovação do prazo bienal (diretrizes VI e VII do ${'Acórdão TCE-RJ nº 036977/2026-PLEN'}).`);
+  if(c.consumadaRegimeAnterior) itens+=li(`Consumação sob o <b>regime anterior</b>: a contagem da ciência consumou-se até 18/07/2024, impondo-se o reconhecimento pelos critérios então vigentes (diretriz II do Acórdão TCE-RJ nº 036977/2026-PLEN).`);
   itens+=li(`Data de consumação apurada: <b>${c.govDate?fmt(c.govDate):'— (prazo suspenso)'}</b> (${c.govFonte}).`);
-  if(c.interc) itens+=li(`Prescrição intercorrente (art. 7º): limite em <b>${fmt(c.interc.deadline)}</b>, contado do último ato de efetivo impulso ou instrução de ${fmt(c.interc.ultimo)}${c.interc.diasSusp?`, excluídos ${c.interc.diasSusp} dia(s) de suspensão (§ 2º)`:''}.`);
+  if(c.interc) itens+=li(`Prescrição intercorrente (diretriz VIII do Acórdão TCE-RJ nº 036977/2026-PLEN): limite em <b>${fmt(c.interc.deadline)}</b>, contado do último ato de efetivo impulso ou instrução de ${fmt(c.interc.ultimo)}${c.interc.diasSusp?`, excluídos ${c.interc.diasSusp} dia(s) de suspensão (§ 2º)`:''}.`);
 
   return `<div id="certidao">
     <svg class="cert-seal" viewBox="0 0 77 39" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="TCE-RJ">
@@ -975,11 +964,10 @@ function buildCertidao(c){
     <div class="org">Tribunal de Contas do Estado do Rio de Janeiro<br>Secretaria-Geral de Controle Externo</div>
     <h3>CERTIDÃO DE CÁLCULO DE PRESCRIÇÃO</h3>
     <div class="cert-num">Processo nº ${num}</div>
-    <p>Certifico, para fins de instrução processual, que, na data de <b>${fmt(c.analise)}</b>, procedida a aferição da prescrição da pretensão <b>${c.tipo}</b> do TCE-RJ${inter?`, relativa a <b>${inter}</b>`:''}${obj?`, quanto a ${obj},`:','} à luz da Orientação Técnica SGE nº 1/2026 e dos critérios do art. 5º-A da LOTCERJ, apurou-se:</p>
+    <p>Certifico, para fins de instrução processual, que, na data de <b>${fmt(c.analise)}</b>, procedida a aferição da prescrição da pretensão <b>${c.tipo}</b> do TCE-RJ${inter?`, relativa a <b>${inter}</b>`:''}${obj?`, quanto a ${obj},`:','} à luz do art. 5º-A da LOTCERJ e das diretrizes do Acórdão TCE-RJ nº 036977/2026-PLEN, apurou-se:</p>
     <ul class="cert-list">${itens}</ul>
     <div class="verdict-line ${vclass}">${veredito}</div>
-    <p class="fund">Fundamentos: Orientação Técnica SGE nº 1, de 14/07/2026; art. 5º-A da Lei Complementar Estadual nº 63/1990, incluído pela LC Estadual nº 220/2024; Acórdão TCE-RJ nº 85450/2024; art. 2º-A da Lei Federal nº 9.873/1999. Cálculo realizado conforme arts. 1º a 8º da OT.</p>
-    ${c.critTexto?`<p class="fund"><b>Critério da transição:</b> ${c.critTexto}</p>`:''}
+    <p class="fund">Fundamentos: art. 5º-A da Lei Complementar Estadual nº 63/1990, incluído pela LC Estadual nº 220/2024; Acórdão TCE-RJ nº 036977/2026-PLEN (diretrizes I a IX), que revisou as balizas do Acórdão TCE-RJ nº 85450/2024-PLEN; Orientação Técnica SGE nº 1, de 14/07/2026, naquilo em que compatível; art. 2º-A da Lei Federal nº 9.873/1999.</p>
     <div class="sign">
       <div class="loc">Rio de Janeiro, ${fmt(c.analise)}.</div>
       <div class="rule"></div>
@@ -1003,7 +991,6 @@ function limpar(){
   document.querySelectorAll('input[type=text],input[type=date]').forEach(i=>i.value='');
   document.querySelector('input[name=tipo][value=punitiva]').checked=true;
   document.querySelector('input[name=regime][value=auto]').checked=true;
-  document.querySelector('input[name=criterioTrans][value=vencedor]').checked=true;
   fillHipotese();
   document.getElementById('intrList').innerHTML='';
   document.getElementById('suspList').innerHTML='';
@@ -1067,8 +1054,8 @@ function importarMIA(fromHash){
     // Regime (padrão: automático)
     const reg = ['I','II'].includes(f.regime) ? f.regime : 'auto';
     document.querySelector(`input[name=regime][value=${reg}]`).checked = true;
-    const crit = (f.criterio_transicao==='teleologico') ? 'teleologico' : 'vencedor';
-    document.querySelector(`input[name=criterioTrans][value=${crit}]`).checked = true;
+    const avisoCrit = (f.criterio_transicao==='teleologico')
+      ? ' <b>Atenção:</b> a ficha pediu o critério teleológico, que foi retirado (diretrizes II e VI do Acórdão 036977/2026); o cálculo segue as diretrizes.' : '';
 
     // Interrupções e suspensões (limpa e repovoa)
     document.querySelectorAll('#intrList .dyn-row').forEach(e=>e.remove());
@@ -1106,7 +1093,7 @@ function importarMIA(fromHash){
     const nInt=(f.interrupcoes||[]).length, nSus=(f.suspensoes||[]).length;
     const semFonte = window._miaFicha.fontes.filter(x=>!x.fonte).length;
     miaMsg(`Ficha importada: <b>${esp}</b>, ${nInt} interrupção(ões), ${nSus} suspensão(ões).`
-      + avisoData
+      + avisoData + avisoCrit
       + (semFonte? ` <b>Atenção:</b> ${semFonte} marco(s) sem fonte nos autos — confira antes de calcular.` : ' Todas as fontes nos autos informadas.')
       + (f.denuncia_criminal? '<br><b>ATENÇÃO:</b> denúncia criminal recebida sobre os mesmos fatos: a pretensão PUNITIVA rege-se pelo prazo penal (art. 1º, parágrafo único); o cálculo abaixo não se aplica a ela.' : '')
       + (window._miaFicha.pendencias.length? `<br><b>Pendências do agente:</b> ${window._miaFicha.pendencias.join('; ')}` : '')
